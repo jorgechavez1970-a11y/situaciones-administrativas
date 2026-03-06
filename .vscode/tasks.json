@@ -1,0 +1,364 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Rebuild frontend prod",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"--profile",
+				"prod",
+				"up",
+				"-d",
+				"--build",
+				"frontend"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Rebuild frontend prod",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"--profile",
+				"prod",
+				"up",
+				"-d",
+				"--build",
+				"frontend"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Rebuild frontend prod",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"--profile",
+				"prod",
+				"up",
+				"-d",
+				"--build",
+				"frontend"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Compose status",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"ps"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Rebuild frontend prod",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"--profile",
+				"prod",
+				"up",
+				"-d",
+				"--build",
+				"frontend"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Diagnose frontend hash",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$local = Get-FileHash .\\frontend\\app.js -Algorithm SHA256; $tmp = Join-Path $env:TEMP 'served_app.js'; Invoke-WebRequest -UseBasicParsing 'http://localhost:8080/app.js?v=diag' -OutFile $tmp; $served = Get-FileHash $tmp -Algorithm SHA256; Write-Output ('LOCAL  ' + $local.Hash); Write-Output ('SERVED ' + $served.Hash); Select-String -Path .\\frontend\\app.js -Pattern 'canUseInternalMenu'; Select-String -Path $tmp -Pattern 'canUseInternalMenu'"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Force rebuild frontend nocache",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"build",
+				"--no-cache",
+				"frontend"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Check served js markers",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$js = (Invoke-WebRequest -UseBasicParsing 'http://localhost:8080/app.js?v=direct-check').Content; if ($js -match 'function normalizeRole\\(') { Write-Output 'HAS_normalizeRole' } else { Write-Output 'NO_normalizeRole' }; if ($js -match 'canUseInternalMenu') { Write-Output 'HAS_canUseInternalMenu' } else { Write-Output 'NO_canUseInternalMenu' }"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Inspect frontend container js",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"frontend",
+				"sh",
+				"-lc",
+				"sed -n '1,35p' /usr/share/nginx/html/app.js; echo '---'; sed -n '700,760p' /usr/share/nginx/html/app.js; echo '---'; tail -n 8 /usr/share/nginx/html/index.html"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Inspect served index",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"frontend",
+				"head",
+				"-n",
+				"80",
+				"/usr/share/nginx/html/index.html"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Inspect served role logic",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"frontend",
+				"sh",
+				"-lc",
+				"sed -n 700,760p /usr/share/nginx/html/app.js"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Check frontend mounts",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"inspect",
+				"situaciones_frontend",
+				"--format",
+				"{{json .Mounts}}"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Dump frontend mounts file",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"docker inspect situaciones_frontend --format '{{json .Mounts}}' | Out-File -Encoding utf8 .\\frontend_mounts.json"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Tail served index",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"frontend",
+				"tail",
+				"-n",
+				"60",
+				"/usr/share/nginx/html/index.html"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Hot copy frontend files",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"docker cp .\\frontend\\index.html situaciones_frontend:/usr/share/nginx/html/index.html; docker cp .\\frontend\\app.js situaciones_frontend:/usr/share/nginx/html/app.js; docker compose restart frontend"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Verify served hot copy",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"docker compose exec frontend tail -n 40 /usr/share/nginx/html/index.html; Write-Output '---'; docker compose exec frontend sh -lc \"sed -n '706,750p' /usr/share/nginx/html/app.js\""
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Verify app markers in container",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"frontend",
+				"grep",
+				"-n",
+				"canUseInternalMenu",
+				"/usr/share/nginx/html/app.js"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Publish card navigation fix",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"docker cp .\\frontend\\index.html situaciones_frontend:/usr/share/nginx/html/index.html; docker cp .\\frontend\\app.js situaciones_frontend:/usr/share/nginx/html/app.js; docker compose restart frontend"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Verify no fallback script",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"frontend",
+				"grep",
+				"-n",
+				"roleVisibilityFallback",
+				"/usr/share/nginx/html/index.html"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Hot sync frontend latest",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"docker cp .\\frontend\\app.js situaciones_frontend:/usr/share/nginx/html/app.js; docker cp .\\frontend\\styles.css situaciones_frontend:/usr/share/nginx/html/styles.css; docker cp .\\frontend\\index.html situaciones_frontend:/usr/share/nginx/html/index.html; docker compose restart frontend"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Check permissions me API",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$loginBody = @{ username = 'iamado@procuraduria.gov.co'; password = 'Admin1234' } | ConvertTo-Json; $login = Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8000/api/auth/login' -ContentType 'application/json' -Body $loginBody; $token = $login.access_token; $headers = @{ Authorization = \"Bearer $token\" }; $me = Invoke-RestMethod -Method Get -Uri 'http://127.0.0.1:8000/api/permissions/me' -Headers $headers; Write-Output ('role=' + $login.role); Write-Output ('perm_count=' + @($me).Count)"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Test permissions me",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"backend",
+				"python",
+				"-c",
+				"import requests; payload={'username':'iamado@procuraduria.gov.co','password':'Admin1234'}; r=requests.post('http://127.0.0.1:8000/api/auth/login',json=payload,timeout=10); print('login',r.status_code,r.text); token=r.json().get('access_token',''); h={'Authorization':f'Bearer {token}'} if token else {}; m=requests.get('http://127.0.0.1:8000/api/permissions/me',headers=h,timeout=10); print('me',m.status_code,m.text); c=requests.get('http://127.0.0.1:8000/api/catalog/situaciones',headers=h,timeout=10); print('catalog',c.status_code,len(c.json()) if c.ok else c.text)"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Probe me endpoint",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$payload = @{ username = 'iamado@procuraduria.gov.co'; password = 'Admin1234' } | ConvertTo-Json; $login = Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8000/api/auth/login' -ContentType 'application/json' -Body $payload; $token = $login.access_token; $headers = @{ Authorization = ('Bearer ' + $token) }; $me = Invoke-RestMethod -Method Get -Uri 'http://127.0.0.1:8000/api/permissions/me' -Headers $headers; $catalog = Invoke-RestMethod -Method Get -Uri 'http://127.0.0.1:8000/api/catalog/situaciones' -Headers $headers; Write-Output ('role=' + $login.role); Write-Output ('me_count=' + @($me).Count); Write-Output ('catalog_count=' + @($catalog).Count); $me | ConvertTo-Json -Compress"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Run check permissions script",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				".\\scripts\\check_permissions.ps1"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Inspect me payload",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"backend",
+				"python",
+				"-c",
+				"import requests, json; payload={'username':'iamado@procuraduria.gov.co','password':'Admin1234'}; r=requests.post('http://127.0.0.1:8000/api/auth/login', json=payload, timeout=10); print('login', r.status_code); token=r.json().get('access_token',''); h={'Authorization': f'Bearer {token}'} if token else {}; m=requests.get('http://127.0.0.1:8000/api/permissions/me', headers=h, timeout=10); print('me', m.status_code); print(m.text)"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Check user catalog filtered",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				".\\scripts\\check_catalog_for_user.ps1"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Hot sync and restart app",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"docker cp .\\backend\\app\\api\\routes\\catalog.py situaciones_backend:/app/app/api/routes/catalog.py; docker cp .\\frontend\\app.js situaciones_frontend:/usr/share/nginx/html/app.js; docker cp .\\frontend\\styles.css situaciones_frontend:/usr/share/nginx/html/styles.css; docker cp .\\frontend\\index.html situaciones_frontend:/usr/share/nginx/html/index.html; docker compose restart backend frontend"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Generate ER PNG",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				".\\scripts\\generate_er_png.ps1"
+			],
+			"isBackground": false
+		}
+	]
+}

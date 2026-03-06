@@ -1,0 +1,43 @@
+CHECKLIST CORTA - OPERACION DIARIA (LINUX)
+=========================================
+
+Ubicacion:
+- /ruta/al/proyecto/deploy/linux
+
+ANTES DE INICIAR
+[ ] Docker activo: docker ps
+[ ] Variables listas: .env.dev y/o .env.prod
+[ ] Puertos libres (si aplica): 5432/5433, 8000/8001, 8080/8081
+
+INICIAR DEV
+[ ] ./up-dev.sh
+[ ] Ver estado: ./status-dev.sh
+[ ] Validar API: curl -I http://127.0.0.1:8001/health
+[ ] Validar Front: curl -I http://127.0.0.1:8081
+
+INICIAR PROD
+[ ] ./up-prod.sh
+[ ] Ver estado: ./status-prod.sh
+[ ] Validar API: curl -I http://127.0.0.1:8000/health
+[ ] Validar Front: curl -I http://127.0.0.1:8080
+
+MONITOREO
+[ ] Logs DEV: ./logs-dev.sh
+[ ] Logs PROD: ./logs-prod.sh
+[ ] Estado contenedores: ./status-dev.sh o ./status-prod.sh
+
+DETENER
+[ ] DEV: ./down-dev.sh
+[ ] PROD: ./down-prod.sh
+
+SI HAY FALLA
+[ ] Revisar logs del ambiente
+[ ] Confirmar valores en .env
+[ ] Confirmar puertos libres
+[ ] Reiniciar ambiente: down + up
+
+RUTINA DE SEGURIDAD (PROD)
+[ ] Cambiar claves por defecto
+[ ] Backup PostgreSQL diario
+[ ] Exponer por HTTPS (reverse proxy)
+[ ] Restringir puertos con firewall

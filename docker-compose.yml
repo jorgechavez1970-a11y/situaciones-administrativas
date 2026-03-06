@@ -1,0 +1,125 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: situaciones_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: situaciones_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/sql:/docker-entrypoint-initdb.d:ro
+    profiles: ["dev", "prod"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d situaciones_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  backend:
+    build:
+      context: ./backend
+    container_name: situaciones_backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_NAME: Situaciones Administrativas API
+      ENV: prod
+      SECRET_KEY: change_this_super_secret_key
+      ACCESS_TOKEN_EXPIRE_MINUTES: 120
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@postgres:5432/situaciones_db
+      CORS_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+      DEFAULT_SUPERADMIN_USERNAME: superadmin
+      DEFAULT_SUPERADMIN_PASSWORD: SuperAdmin123!
+    profiles: ["prod"]
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  backend_dev:
+    build:
+      context: ./backend
+    container_name: situaciones_backend_dev
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_NAME: Situaciones Administrativas API
+      ENV: dev
+      SECRET_KEY: change_this_super_secret_key
+      ACCESS_TOKEN_EXPIRE_MINUTES: 120
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@postgres:5432/situaciones_db
+      CORS_ORIGINS: http://localhost:8081,http://127.0.0.1:8081
+      DEFAULT_SUPERADMIN_USERNAME: superadmin
+      DEFAULT_SUPERADMIN_PASSWORD: SuperAdmin123!
+    profiles: ["dev"]
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    volumes:
+      - ./backend/app:/app/app
+    ports:
+      - "8001:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: ./frontend/Dockerfile
+    container_name: situaciones_frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    profiles: ["prod"]
+    ports:
+      - "8080:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+      - ./imagenes:/usr/share/nginx/html/imagenes
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1/ > /dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  frontend_dev:
+    build:
+      context: .
+      dockerfile: ./frontend/Dockerfile
+    container_name: situaciones_frontend_dev
+    restart: unless-stopped
+    depends_on:
+      backend_dev:
+        condition: service_healthy
+    profiles: ["dev"]
+    ports:
+      - "8081:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+      - ./imagenes:/usr/share/nginx/html/imagenes
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1/ > /dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+volumes:
+  pgdata:

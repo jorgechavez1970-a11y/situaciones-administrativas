@@ -1,0 +1,189 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Situaciones Administrativas Especiales</title>
+    <link rel="stylesheet" href="styles.css?v=20260219d" />
+  </head>
+  <body>
+    <img class="login-page-logo" src="../imagenes/logo%202.png" alt="Logo institucional" />
+    <header>
+      <div class="header-left">
+        <img class="top-logo" src="../imagenes/logo%202.png" alt="Logo institucional" />
+        <span class="top-brand-text">Situaciones Administrativas Especiales</span>
+      </div>
+      <div id="sessionInfo"></div>
+    </header>
+
+    <main>
+      <section id="loginSection" class="card">
+        <h2 class="login-title">
+          <span class="login-title-main">
+            <img class="login-lock" src="../imagenes/candado.png" alt="Candado" />
+            <span>Acceso</span>
+          </span>
+          <span class="login-title-sub">Situaciones Administrativas Especiales</span>
+        </h2>
+        <form id="loginForm" onsubmit="event.preventDefault(); return false;">
+          <label>Usuario <input name="username" required /></label>
+          <label>ContraseÃ±a
+            <div class="password-field">
+              <input id="loginPassword" type="password" name="password" required />
+              <button id="togglePassword" class="password-toggle-btn" type="button" aria-label="Mostrar contraseÃ±a" title="Mostrar contraseÃ±a">
+                <span class="eye-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 12C3.8 8.7 7.3 6 12 6C16.7 6 20.2 8.7 22 12C20.2 15.3 16.7 18 12 18C7.3 18 3.8 15.3 2 12Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </label>
+          <button type="submit">Ingresar</button>
+          <p id="loginError" class="login-error hidden" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="internalMenuSection" class="super-main-buttons hidden" aria-label="MenÃº principal interno">
+        <a class="super-menu-link internal-menu-link" href="#" data-target="searchSection">
+          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/analisis-de-informacion.png" alt="" /></span>
+          <span class="super-menu-content">
+            <span class="super-menu-title">BÃºsqueda de InformaciÃ³n</span>
+            <span class="super-menu-subtitle">Consulta por cÃ©dula, archivo o filtros avanzados</span>
+          </span>
+          <span class="super-menu-arrow" aria-hidden="true">â</span>
+        </a>
+        <a class="super-menu-link internal-menu-link" href="#" data-target="crudSection">
+          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/formulario-de-contacto.png" alt="" /></span>
+          <span class="super-menu-content">
+            <span class="super-menu-title">Registro de InformaciÃ³n</span>
+            <span class="super-menu-subtitle">Registro de InformaciÃ³n</span>
+          </span>
+          <span class="super-menu-arrow" aria-hidden="true">â</span>
+        </a>
+        <a class="super-menu-link internal-menu-link" href="#" data-target="adminSection">
+          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/evaluacion.png" alt="" /></span>
+          <span class="super-menu-content">
+            <span class="super-menu-title">AsignaciÃ³n de Permisos</span>
+            <span class="super-menu-subtitle">Definir accesos por usuario y tipificaciÃ³n</span>
+          </span>
+          <span class="super-menu-arrow" aria-hidden="true">â</span>
+        </a>
+      </section>
+
+      <section id="searchSection" class="card hidden">
+        <h2>BÃºsqueda de InformaciÃ³n</h2>
+        <div class="grid two">
+          <form id="searchCedulaForm" autocomplete="off">
+            <h3>Buscar por cÃ©dula</h3>
+            <label>CÃ©dula <input name="cedula" type="text" inputmode="numeric" pattern="[0-9]+" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="this.value=this.value.replace(/\D+/g,'')" required /></label>
+            <button type="submit">Buscar</button>
+          </form>
+          <form id="searchExcelForm">
+            <h3>Buscar por Excel (mÃºltiples cÃ©dulas)</h3>
+            <label>Archivo Excel <input type="file" name="file" accept=".xlsx" required /></label>
+            <button type="submit">Buscar archivo</button>
+          </form>
+        </div>
+
+        <form id="advancedSearchForm">
+          <h3>BÃºsqueda avanzada</h3>
+          <div class="grid four">
+            <label>Nombres <input name="nombres" /></label>
+            <label>Primer Apellido <input name="primer_apellido" /></label>
+            <label>Segundo Apellido <input name="segundo_apellido" /></label>
+            <label>Fecha Solicitud <input type="date" name="fecha_solicitud" /></label>
+          </div>
+          <label>SituaciÃ³n Administrativa Especial
+            <select name="situacion_id" id="advancedSituacionSelect">
+              <option value="">-- Todas --</option>
+            </select>
+          </label>
+          <button type="submit">Buscar avanzado</button>
+        </form>
+      </section>
+
+      <section id="crudSection" class="card hidden">
+        <h2>Registro de InformaciÃ³n</h2>
+        <form id="recordForm">
+          <div class="grid three">
+            <label>CÃ©dula <input name="cedula" required /></label>
+            <label>Primer Apellido <input name="primer_apellido" required /></label>
+            <label>Segundo Apellido <input name="segundo_apellido" /></label>
+            <label>Nombres <input name="nombres" required /></label>
+            <label>Fecha de Solicitud <input type="date" name="fecha_solicitud" required /></label>
+            <label>SituaciÃ³n Administrativa Especial
+              <select name="situacion_administrativa_especial" id="recordSituacionSelect" required></select>
+            </label>
+          </div>
+          <label>Observaciones <textarea name="observaciones" required></textarea></label>
+          <label>Soportes Faltantes <textarea name="soportes_faltantes" required></textarea></label>
+          <label>Seguimiento <textarea name="seguimiento" required></textarea></label>
+          <div class="actions">
+            <button type="submit">Crear</button>
+            <button type="button" id="updateBtn">Actualizar por CÃ©dula</button>
+            <button type="button" id="deleteBtn">Eliminar por CÃ©dula</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="adminSection" class="card hidden">
+        <h2>Administrador - AsignaciÃ³n de Permisos</h2>
+        <form id="permissionsForm">
+          <label>Usuario
+            <select id="permissionsUser" required></select>
+          </label>
+          <div id="permissionsChecklist"></div>
+          <button type="submit">Guardar permisos</button>
+        </form>
+      </section>
+
+      <section id="superSection" class="hidden">
+        <div class="super-main-buttons" aria-label="Opciones superadministrador">
+          <a class="super-menu-link" href="super_users.html">
+            <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/anadir-grupo.png" alt="" /></span>
+            <span class="super-menu-content">
+              <span class="super-menu-title">Usuarios</span>
+              <span class="super-menu-subtitle">Crear usuarios y habilitar/inhabilitar accesos</span>
+            </span>
+            <span class="super-menu-arrow" aria-hidden="true">â</span>
+          </a>
+          <a class="super-menu-link" href="super_upload.html">
+            <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/archivo.png" alt="" /></span>
+            <span class="super-menu-content">
+              <span class="super-menu-title">Carga de InformaciÃ³n</span>
+              <span class="super-menu-subtitle">Reemplazo masivo de informaciÃ³n desde archivo</span>
+            </span>
+            <span class="super-menu-arrow" aria-hidden="true">â</span>
+          </a>
+          <a class="super-menu-link" href="super_audit.html">
+            <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/externo.png" alt="" /></span>
+            <span class="super-menu-content">
+              <span class="super-menu-title">AuditorÃ­a</span>
+              <span class="super-menu-subtitle">Consulta de acciones y trazabilidad del sistema</span>
+            </span>
+            <span class="super-menu-arrow" aria-hidden="true">â</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="resultsSection" class="card">
+        <h2>Resultados</h2>
+        <div id="outputMessage"></div>
+        <div id="notFoundCedulas" class="not-found-block hidden"></div>
+        <div class="results-actions">
+          <button id="exportCsvBtn" class="hidden" type="button">Exportar CSV</button>
+          <button id="clearQueryBtn" class="hidden" type="button">Limpiar consulta</button>
+        </div>
+        <div id="outputTableWrapper" class="hidden">
+          <table id="outputTable"></table>
+        </div>
+      </section>
+
+    </main>
+
+    <script src="app.js?v=20260219j"></script>
+  </body>
+</html>
+

@@ -1,0 +1,35 @@
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# Test and coverage artifacts
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.pytest_full_output.txt
+
+# Type checker / tooling caches
+.mypy_cache/
+.ruff_cache/
+
+# Environment files
+.env
+.env.*
+backend/.env
+
+# Editor/OS artifacts
+.vscode/*.log
+.vscode/.ropeproject/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Runtime logs and temp files
+*.log
+*.tmp
+*.temp

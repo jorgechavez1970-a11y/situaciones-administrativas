@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Superadmin - Gestión de usuarios</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="internal-page" data-page="users">
+    <header>
+      <div class="header-left">
+        <img class="top-logo" src="../imagenes/logo%202.png" alt="Logo institucional" />
+        <span class="top-brand-text">Situaciones Administrativas Especiales</span>
+      </div>
+      <div id="sessionInfo"></div>
+    </header>
+    <main>
+      <section class="super-main-buttons" aria-label="Opciones superadministrador">
+        <a class="super-menu-link" href="super_users.html">
+          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/anadir-grupo.png" alt="" /></span>
+          <span class="super-menu-content">
+            <span class="super-menu-title">Usuarios</span>
+            <span class="super-menu-subtitle">Crear usuarios y habilitar/inhabilitar accesos</span>
+          </span>
+          <span class="super-menu-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="super-menu-link" href="super_upload.html">
+          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/archivo.png" alt="" /></span>
+          <span class="super-menu-content">
+            <span class="super-menu-title">Carga de Información</span>
+            <span class="super-menu-subtitle">Reemplazo masivo de información desde archivo</span>
+          </span>
+          <span class="super-menu-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="super-menu-link" href="super_audit.html">
+          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/externo.png" alt="" /></span>
+          <span class="super-menu-content">
+            <span class="super-menu-title">Auditoría</span>
+            <span class="super-menu-subtitle">Consulta de acciones y trazabilidad del sistema</span>
+          </span>
+          <span class="super-menu-arrow" aria-hidden="true">→</span>
+        </a>
+      </section>
+
+      <section class="card users-crud-card">
+        <h2>Gestión de Usuarios</h2>
+        <div class="users-crud-layout">
+          <nav class="crud-vertical-menu" aria-label="Menú CRUD usuarios">
+            <button type="button" class="crud-menu-btn active" data-panel="crudCreatePanel">Crear</button>
+            <button type="button" class="crud-menu-btn" data-panel="crudReadPanel">Consultar</button>
+            <button type="button" class="crud-menu-btn" data-panel="crudUpdatePanel">Actualizar</button>
+            <button type="button" class="crud-menu-btn" data-panel="crudDeletePanel">Eliminar</button>
+            <button type="button" class="crud-menu-btn" data-panel="crudPasswordPanel">Cambiar contraseña</button>
+          </nav>
+
+          <div class="crud-panels">
+            <section id="crudCreatePanel" class="crud-panel">
+              <form id="createUserForm">
+                <label>Usuario <input name="username" required /></label>
+                <label>Rol
+                  <select name="role" required>
+                    <option value="" selected disabled>Seleccione un rol</option>
+                    <option value="usuario">Usuario</option>
+                    <option value="administrador">Administrador</option>
+                  </select>
+                </label>
+                <p class="form-required-note">Todos los campos son obligatorios.</p>
+                <button type="submit">Crear usuario</button>
+              </form>
+            </section>
+
+            <section id="crudReadPanel" class="crud-panel hidden">
+              <button id="loadUsersBtn" type="button">Cargar usuarios</button>
+              <div id="readUsersTableWrapper" class="hidden users-table-wrapper">
+                <table id="readUsersTable"></table>
+              </div>
+            </section>
+
+            <section id="crudUpdatePanel" class="crud-panel hidden">
+              <button id="loadUsersUpdateBtn" type="button">Cargar usuarios para actualizar</button>
+              <div id="updateUsersTableWrapper" class="hidden users-table-wrapper">
+                <table id="updateUsersTable"></table>
+              </div>
+            </section>
+
+            <section id="crudDeletePanel" class="crud-panel hidden">
+              <form id="deleteUserForm">
+                <p class="form-required-note">Seleccione el usuario a eliminar marcando el check en la tabla.</p>
+                <div id="deleteUsersTableWrapper" class="hidden users-table-wrapper">
+                  <table id="deleteUsersTable"></table>
+                </div>
+                <button type="submit">Eliminar usuario</button>
+              </form>
+            </section>
+
+            <section id="crudPasswordPanel" class="crud-panel hidden">
+              <p class="form-required-note">El cambio de contraseña aplica únicamente para la cuenta del superadministrador actualmente autenticado.</p>
+              <form id="changePasswordForm">
+                <label>Contraseña anterior
+                  <div class="password-field">
+                    <input type="password" name="current_password" minlength="8" required />
+                    <button class="password-toggle-btn" type="button" data-toggle-password data-target-name="current_password" aria-label="Mostrar contraseña" title="Mostrar contraseña">👁️</button>
+                  </div>
+                </label>
+                <label>Nueva contraseña
+                  <div class="password-field">
+                    <input type="password" name="new_password" minlength="8" required />
+                    <button class="password-toggle-btn" type="button" data-toggle-password data-target-name="new_password" aria-label="Mostrar contraseña" title="Mostrar contraseña">👁️</button>
+                  </div>
+                </label>
+                <label>Confirmar nueva contraseña
+                  <div class="password-field">
+                    <input type="password" name="confirm_new_password" minlength="8" required />
+                    <button class="password-toggle-btn" type="button" data-toggle-password data-target-name="confirm_new_password" aria-label="Mostrar contraseña" title="Mostrar contraseña">👁️</button>
+                  </div>
+                </label>
+                <p class="form-required-note">Para cambiar la contraseña debe digitar la contraseña anterior correcta. La nueva debe incluir mayúscula, minúscula, número y símbolo, y no puede iniciar ni terminar con espacios.</p>
+                <button type="submit">Cambiar contraseña del superadministrador</button>
+              </form>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <div id="pageMessage" class="page-status-text"></div>
+    </main>
+    <script src="super_pages.js?v=20260223-superadmin-only-password"></script>
+  </body>
+</html>

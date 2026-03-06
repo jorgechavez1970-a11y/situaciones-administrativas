@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Superadmin - Log de auditoría</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="internal-page" data-page="audit">
+    <header>
+      <div class="header-left">
+        <img class="top-logo" src="../imagenes/logo%202.png" alt="Logo institucional" />
+        <span class="top-brand-text">Situaciones Administrativas Especiales</span>
+      </div>
+      <div id="sessionInfo"></div>
+    </header>
+    <main>
+      <section class="super-main-buttons" aria-label="Opciones superadministrador">
+        <a class="super-menu-link" href="super_users.html">
+          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/anadir-grupo.png" alt="" /></span>
+          <span class="super-menu-content">
+            <span class="super-menu-title">Usuarios</span>
+            <span class="super-menu-subtitle">Crear usuarios y habilitar/inhabilitar accesos</span>
+          </span>
+          <span class="super-menu-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="super-menu-link" href="super_upload.html">
+          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/archivo.png" alt="" /></span>
+          <span class="super-menu-content">
+            <span class="super-menu-title">Carga de Información</span>
+            <span class="super-menu-subtitle">Reemplazo masivo de información desde archivo</span>
+          </span>
+          <span class="super-menu-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="super-menu-link" href="super_audit.html">
+          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/externo.png" alt="" /></span>
+          <span class="super-menu-content">
+            <span class="super-menu-title">Auditoría</span>
+            <span class="super-menu-subtitle">Consulta de acciones y trazabilidad del sistema</span>
+          </span>
+          <span class="super-menu-arrow" aria-hidden="true">→</span>
+        </a>
+      </section>
+
+      <section class="card super-width-980 audit-transaction-card">
+        <button id="loadAuditBtn" type="button">Registro de Transacciones</button>
+      </section>
+      <section class="audit-status-block super-width-980">
+        <div id="pageMessage"></div>
+        <div id="outputTableWrapper" class="hidden">
+          <table id="outputTable"></table>
+        </div>
+      </section>
+    </main>
+    <script src="super_pages.js?v=20260218i"></script>
+  </body>
+</html>

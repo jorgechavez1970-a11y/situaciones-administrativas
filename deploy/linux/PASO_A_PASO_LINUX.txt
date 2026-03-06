@@ -1,0 +1,124 @@
+PASO A PASO - DESPLIEGUE LINUX (DEV Y PROD)
+==========================================
+
+Ruta de trabajo:
+- deploy/linux
+
+Requisitos previos:
+1) Tener Linux con acceso sudo.
+2) Tener Docker Engine y Docker Compose Plugin instalados.
+3) Tener copiado el proyecto completo en el servidor.
+
+--------------------------------------------------
+1. Entrar a la carpeta de despliegue
+--------------------------------------------------
+cd /ruta/al/proyecto/deploy/linux
+
+--------------------------------------------------
+2. Crear archivos de variables (.env)
+--------------------------------------------------
+cp .env.dev.example .env.dev
+cp .env.prod.example .env.prod
+
+--------------------------------------------------
+3. Editar variables obligatorias
+--------------------------------------------------
+Editar en .env.dev y .env.prod:
+- SECRET_KEY
+- DEFAULT_SUPERADMIN_PASSWORD
+- POSTGRES_PASSWORD
+- CORS_ORIGINS (si cambia dominio/puerto)
+- Puertos (si tu servidor ya usa 5432/8000/8080)
+
+Ejemplo para editar:
+nano .env.prod
+
+--------------------------------------------------
+4. Dar permisos a scripts
+--------------------------------------------------
+chmod +x up-dev.sh down-dev.sh logs-dev.sh status-dev.sh
+chmod +x up-prod.sh down-prod.sh logs-prod.sh status-prod.sh
+
+--------------------------------------------------
+5. Levantar ambiente DEV
+--------------------------------------------------
+./up-dev.sh
+
+Endpoints DEV:
+- Frontend: http://IP_SERVIDOR:8081
+- API:      http://IP_SERVIDOR:8001
+
+Ver estado DEV:
+./status-dev.sh
+
+Ver logs DEV:
+./logs-dev.sh
+
+Apagar DEV:
+./down-dev.sh
+
+--------------------------------------------------
+6. Levantar ambiente PROD
+--------------------------------------------------
+./up-prod.sh
+
+Endpoints PROD:
+- Frontend: http://IP_SERVIDOR:8080
+- API:      http://IP_SERVIDOR:8000
+
+Ver estado PROD:
+./status-prod.sh
+
+Ver logs PROD:
+./logs-prod.sh
+
+Apagar PROD:
+./down-prod.sh
+
+--------------------------------------------------
+7. Verificación rápida de salud
+--------------------------------------------------
+# Backend PROD
+curl -I http://127.0.0.1:8000/health
+
+# Frontend PROD
+curl -I http://127.0.0.1:8080
+
+# Backend DEV
+curl -I http://127.0.0.1:8001/health
+
+# Frontend DEV
+curl -I http://127.0.0.1:8081
+
+--------------------------------------------------
+8. Operación recomendada
+--------------------------------------------------
+- No usar credenciales por defecto en producción.
+- Hacer backup periódico de PostgreSQL.
+- Exponer por HTTPS detrás de reverse proxy (Nginx/Traefik).
+- Restringir puertos con firewall.
+
+--------------------------------------------------
+9. Comandos de diagnóstico útiles
+--------------------------------------------------
+# Ver contenedores de PROD
+docker compose --env-file .env.prod -f docker-compose.prod.yml -p situaciones_prod ps
+
+# Ver contenedores de DEV
+docker compose --env-file .env.dev -f docker-compose.dev.yml -p situaciones_dev ps
+
+# Reiniciar solo backend PROD
+docker compose --env-file .env.prod -f docker-compose.prod.yml -p situaciones_prod restart backend
+
+--------------------------------------------------
+10. Si algo falla
+--------------------------------------------------
+1) Revisar logs:
+   ./logs-prod.sh o ./logs-dev.sh
+2) Verificar variables en .env
+3) Verificar puertos libres en el host
+4) Reintentar build:
+   ./down-prod.sh
+   ./up-prod.sh
+
+FIN
