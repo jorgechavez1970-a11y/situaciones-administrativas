@@ -33,3 +33,7 @@ Thumbs.db
 *.log
 *.tmp
 *.temp
+
+# Local databases and test run leftovers
+*.db
+backend/tests/.last_pytest.xml
