@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Situaciones Administrativas Especiales</title>
-    <link rel="stylesheet" href="styles.css?v=20260219d" />
+    <title>Novedades Administrativas Especiales</title>
+    <link rel="stylesheet" href="styles.css?v=20260318-auth-navigation-guard" />
   </head>
   <body>
-    <img class="login-page-logo" src="../imagenes/logo%202.png" alt="Logo institucional" />
+    <img class="login-page-logo" src="/status/imagenes/logo_2.png" alt="Logo institucional" />
     <header>
       <div class="header-left">
-        <img class="top-logo" src="../imagenes/logo%202.png" alt="Logo institucional" />
-        <span class="top-brand-text">Situaciones Administrativas Especiales</span>
+        <img class="top-logo" src="/status/imagenes/logo_2.png" alt="Logo institucional" />
+        <span class="top-brand-text">Novedades Administrativas Especiales</span>
       </div>
       <div id="sessionInfo"></div>
     </header>
@@ -20,10 +20,10 @@
       <section id="loginSection" class="card">
         <h2 class="login-title">
           <span class="login-title-main">
-            <img class="login-lock" src="../imagenes/candado.png" alt="Candado" />
+            <img class="login-lock" src="/status/imagenes/candado.png" alt="Candado" />
             <span>Acceso</span>
           </span>
-          <span class="login-title-sub">Situaciones Administrativas Especiales</span>
+          <span class="login-title-sub">Novedades Administrativas Especiales</span>
         </h2>
         <form id="loginForm" onsubmit="event.preventDefault(); return false;">
           <label>Usuario <input name="username" required /></label>
@@ -47,28 +47,28 @@
 
       <section id="internalMenuSection" class="super-main-buttons hidden" aria-label="MenÃº principal interno">
         <a class="super-menu-link internal-menu-link" href="#" data-target="searchSection">
-          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/analisis-de-informacion.png" alt="" /></span>
+          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="/status/imagenes/analisis-de-informacion.png" alt="" /></span>
           <span class="super-menu-content">
             <span class="super-menu-title">BÃºsqueda de InformaciÃ³n</span>
             <span class="super-menu-subtitle">Consulta por cÃ©dula, archivo o filtros avanzados</span>
           </span>
-          <span class="super-menu-arrow" aria-hidden="true">â</span>
+          <span class="super-menu-arrow" aria-hidden="true">→</span>
         </a>
         <a class="super-menu-link internal-menu-link" href="#" data-target="crudSection">
-          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/formulario-de-contacto.png" alt="" /></span>
+          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="/status/imagenes/formulario-de-contacto.png" alt="" /></span>
           <span class="super-menu-content">
             <span class="super-menu-title">Registro de InformaciÃ³n</span>
             <span class="super-menu-subtitle">Registro de InformaciÃ³n</span>
           </span>
-          <span class="super-menu-arrow" aria-hidden="true">â</span>
+          <span class="super-menu-arrow" aria-hidden="true">→</span>
         </a>
         <a class="super-menu-link internal-menu-link" href="#" data-target="adminSection">
-          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/evaluacion.png" alt="" /></span>
+          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="/status/imagenes/evaluacion.png" alt="" /></span>
           <span class="super-menu-content">
             <span class="super-menu-title">AsignaciÃ³n de Permisos</span>
             <span class="super-menu-subtitle">Definir accesos por usuario y tipificaciÃ³n</span>
           </span>
-          <span class="super-menu-arrow" aria-hidden="true">â</span>
+          <span class="super-menu-arrow" aria-hidden="true">→</span>
         </a>
       </section>
 
@@ -90,16 +90,20 @@
         <form id="advancedSearchForm">
           <h3>BÃºsqueda avanzada</h3>
           <div class="grid four">
+            <label>Palabra clave <input name="palabra_clave" placeholder="Cédula, nombre, situación, observación..." /></label>
             <label>Nombres <input name="nombres" /></label>
             <label>Primer Apellido <input name="primer_apellido" /></label>
             <label>Segundo Apellido <input name="segundo_apellido" /></label>
-            <label>Fecha Solicitud <input type="date" name="fecha_solicitud" /></label>
+            <label>Fecha Solicitud Desde <input type="date" name="fecha_solicitud_desde" /></label>
+            <label>Fecha Solicitud Hasta <input type="date" name="fecha_solicitud_hasta" /></label>
+            <label>Fecha TerminaciÃ³n Desde <input type="date" name="fecha_terminacion_desde" /></label>
+            <label>Fecha TerminaciÃ³n Hasta <input type="date" name="fecha_terminacion_hasta" /></label>
+            <label>Novedad Administrativa Especial
+              <select name="situacion_id" id="advancedSituacionSelect">
+                <option value="">-- Todas --</option>
+              </select>
+            </label>
           </div>
-          <label>SituaciÃ³n Administrativa Especial
-            <select name="situacion_id" id="advancedSituacionSelect">
-              <option value="">-- Todas --</option>
-            </select>
-          </label>
           <button type="submit">Buscar avanzado</button>
         </form>
       </section>
@@ -113,7 +117,7 @@
             <label>Segundo Apellido <input name="segundo_apellido" /></label>
             <label>Nombres <input name="nombres" required /></label>
             <label>Fecha de Solicitud <input type="date" name="fecha_solicitud" required /></label>
-            <label>SituaciÃ³n Administrativa Especial
+            <label>Novedad Administrativa Especial
               <select name="situacion_administrativa_especial" id="recordSituacionSelect" required></select>
             </label>
           </div>
@@ -142,28 +146,28 @@
       <section id="superSection" class="hidden">
         <div class="super-main-buttons" aria-label="Opciones superadministrador">
           <a class="super-menu-link" href="super_users.html">
-            <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/anadir-grupo.png" alt="" /></span>
+            <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="/status/imagenes/anadir-grupo.png" alt="" /></span>
             <span class="super-menu-content">
               <span class="super-menu-title">Usuarios</span>
               <span class="super-menu-subtitle">Crear usuarios y habilitar/inhabilitar accesos</span>
             </span>
-            <span class="super-menu-arrow" aria-hidden="true">â</span>
+            <span class="super-menu-arrow" aria-hidden="true">→</span>
           </a>
           <a class="super-menu-link" href="super_upload.html">
-            <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/archivo.png" alt="" /></span>
+            <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="/status/imagenes/archivo.png" alt="" /></span>
             <span class="super-menu-content">
               <span class="super-menu-title">Carga de InformaciÃ³n</span>
               <span class="super-menu-subtitle">Reemplazo masivo de informaciÃ³n desde archivo</span>
             </span>
-            <span class="super-menu-arrow" aria-hidden="true">â</span>
+            <span class="super-menu-arrow" aria-hidden="true">→</span>
           </a>
           <a class="super-menu-link" href="super_audit.html">
-            <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/externo.png" alt="" /></span>
+            <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="/status/imagenes/externo.png" alt="" /></span>
             <span class="super-menu-content">
               <span class="super-menu-title">AuditorÃ­a</span>
               <span class="super-menu-subtitle">Consulta de acciones y trazabilidad del sistema</span>
             </span>
-            <span class="super-menu-arrow" aria-hidden="true">â</span>
+            <span class="super-menu-arrow" aria-hidden="true">→</span>
           </a>
         </div>
       </section>
@@ -183,7 +187,7 @@
 
     </main>
 
-    <script src="app.js?v=20260219j"></script>
+    <script src="app.js?v=20260318-clear-password-logout"></script>
   </body>
 </html>
 

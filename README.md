@@ -1,4 +1,4 @@
-# Aplicación de Situaciones Administrativas Especiales
+# Aplicación de Novedades Administrativas Especiales
 
 Solución full-stack con separación frontend/backend y base de datos PostgreSQL.
 
@@ -69,10 +69,11 @@ Endpoints en perfil `dev`:
 - Frontend: `http://localhost:8081`
 - API: `http://localhost:8001`
 
-3. Credenciales iniciales (configurables por variables de entorno):
+3. Credenciales iniciales:
 
-- Usuario: `superadmin`
-- Contraseña: `SuperAdmin123!`
+- El perfil `prod` local ya no publica una credencial fija en el repositorio.
+- Si la base está vacía, defina `DEFAULT_SUPERADMIN_USERNAME` y `DEFAULT_SUPERADMIN_PASSWORD` en el entorno antes de levantar el stack, o inicialice primero con un perfil controlado de desarrollo.
+- En despliegue real use secretos propios y rote cualquier clave temporal tras el primer ingreso.
 
 ### Opción B: Ejecución local manual
 
@@ -136,7 +137,9 @@ Usuarios creados:
 
 ## Nota de seguridad para producción
 
-- Cambie `SECRET_KEY` y credenciales por defecto.
+- No despliegue con secretos ni credenciales de ejemplo.
+- Defina `SECRET_KEY` con al menos 32 caracteres aleatorios.
+- Defina `TRUSTED_HOSTS` con los dominios o IP reales del servicio.
 - Use HTTPS y un reverse proxy (Nginx/Traefik).
 - Restrinja CORS a dominios reales.
 - Gestione secretos con un vault o variables seguras del entorno.

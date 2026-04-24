@@ -359,6 +359,332 @@
 				".\\scripts\\generate_er_png.ps1"
 			],
 			"isBackground": false
+		},
+		{
+			"label": "Check backend CORS regex runtime",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"backend",
+				"python",
+				"-c",
+				"from app.core.config import get_settings; s=get_settings(); print('regex='+s.CORS_ORIGIN_REGEX); print('origins='+','.join(s.cors_origin_list))"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Inspect backend config in container",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"backend",
+				"sed",
+				"-n",
+				"1,80p",
+				"/app/app/core/config.py"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Rebuild backend and verify config",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"docker compose build backend; docker compose up -d backend; docker compose exec backend sed -n 1,100p /app/app/core/config.py"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Hot apply backend CORS fix",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"docker cp .\\backend\\app\\core\\config.py situaciones_backend:/app/app/core/config.py; docker cp .\\backend\\app\\main.py situaciones_backend:/app/app/main.py; docker compose restart backend; docker compose exec backend sed -n 1,120p /app/app/core/config.py"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Verify backend config hot apply",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"backend",
+				"sed",
+				"-n",
+				"1,120p",
+				"/app/app/core/config.py"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Test CORS headers after fix",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"docker compose ps backend; $h1=@{Origin='http://localhost:8080'}; $h2=@{Origin='http://192.168.1.10:8080'}; try { Invoke-WebRequest -Uri 'http://127.0.0.1:8000/api/catalog/situaciones' -Headers $h1 -Method Get -UseBasicParsing -TimeoutSec 20 } catch { $_.Exception.Response.Headers['Access-Control-Allow-Origin']; $_.Exception.Response.StatusCode.value__ }; try { Invoke-WebRequest -Uri 'http://127.0.0.1:8000/api/catalog/situaciones' -Headers $h2 -Method Get -UseBasicParsing -TimeoutSec 20 } catch { $_.Exception.Response.Headers['Access-Control-Allow-Origin']; $_.Exception.Response.StatusCode.value__ }"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Apply runtime fixes and restart services",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"docker cp .\\backend\\app\\core\\config.py situaciones_backend:/app/app/core/config.py; docker cp .\\backend\\app\\main.py situaciones_backend:/app/app/main.py; docker compose restart backend frontend"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "API smoke query all",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"Write-Output 'SMOKE_START'; $payload = @{ username = 'iamado@procuraduria.gov.co'; password = 'Admin1234' } | ConvertTo-Json; $login = Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8000/api/auth/login' -ContentType 'application/json' -Body $payload; $token = $login.access_token; $headers = @{ Authorization = ('Bearer ' + $token) }; $all = Invoke-RestMethod -Method Get -Uri 'http://127.0.0.1:8000/api/situaciones' -Headers $headers; Write-Output ('role=' + $login.role); Write-Output ('count=' + @($all).Count); Write-Output 'SMOKE_END'"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Hot sync frontend latest",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"docker cp .\\frontend\\app.js situaciones_frontend:/usr/share/nginx/html/app.js; docker cp .\\frontend\\styles.css situaciones_frontend:/usr/share/nginx/html/styles.css; docker compose restart frontend"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Verify app markers in container",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"frontend",
+				"sh",
+				"-lc",
+				"grep -n \"RESULTS_PAGE_SIZE\\|renderResultsPage\\|results-pagination\" /usr/share/nginx/html/app.js /usr/share/nginx/html/styles.css"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Verify no fallback script",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"frontend",
+				"sh",
+				"-lc",
+				"sed -n '1,8p' /usr/share/nginx/html/app.js"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Hot sync frontend latest",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"docker cp .\\frontend\\app.js situaciones_frontend:/usr/share/nginx/html/app.js; docker cp .\\frontend\\styles.css situaciones_frontend:/usr/share/nginx/html/styles.css; docker compose restart frontend"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Diagnose mass replace auth",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$ErrorActionPreference='Stop'; function Test-Replace([string]$user,[string]$pass){ try { $payload = @{ username=$user; password=$pass } | ConvertTo-Json; $login = Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8000/api/auth/login' -ContentType 'application/json' -Body $payload; $token = $login.access_token; $headers = @{ Authorization = ('Bearer ' + $token) }; $form = @{ confirm_replace = 'true'; file = Get-Item '.\\novedades administrativas especiales.xlsx' }; try { $resp = Invoke-WebRequest -Method Post -Uri 'http://127.0.0.1:8000/api/situaciones/replace-from-excel' -Headers $headers -Form $form -UseBasicParsing; Write-Output ('user=' + $user + ' role=' + $login.role + ' status=' + $resp.StatusCode) } catch { $detail=''; try { $detail=$_.ErrorDetails.Message } catch {}; $code=''; try { $code=$_.Exception.Response.StatusCode.value__ } catch {}; Write-Output ('user=' + $user + ' role=' + $login.role + ' status=' + $code + ' detail=' + $detail) } } catch { Write-Output ('login_failed user=' + $user + ' detail=' + $_.Exception.Message) } }; Test-Replace 'iamado@procuraduria.gov.co' 'Admin1234'; Test-Replace 'superadmin' 'SuperAdmin123!'; try { $headersBad=@{ Authorization='Bearer token_invalido' }; $formBad=@{ confirm_replace='true'; file=Get-Item '.\\novedades administrativas especiales.xlsx' }; Invoke-WebRequest -Method Post -Uri 'http://127.0.0.1:8000/api/situaciones/replace-from-excel' -Headers $headersBad -Form $formBad -UseBasicParsing | Out-Null } catch { $detail=''; try{$detail=$_.ErrorDetails.Message}catch{}; $code=''; try{$code=$_.Exception.Response.StatusCode.value__}catch{}; Write-Output ('invalid_token status=' + $code + ' detail=' + $detail) }"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Hot sync frontend latest",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"docker cp .\\frontend\\app.js situaciones_frontend:/usr/share/nginx/html/app.js; docker cp .\\frontend\\styles.css situaciones_frontend:/usr/share/nginx/html/styles.css; docker cp .\\frontend\\super_pages.js situaciones_frontend:/usr/share/nginx/html/super_pages.js; docker compose restart frontend"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Hot sync index html",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"docker cp .\\frontend\\index.html situaciones_frontend:/usr/share/nginx/html/index.html; docker compose restart frontend"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Hot sync styles css",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"docker cp .\\frontend\\styles.css situaciones_frontend:/usr/share/nginx/html/styles.css; docker compose restart frontend"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Hot sync styles align buttons",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"docker cp .\\frontend\\styles.css situaciones_frontend:/usr/share/nginx/html/styles.css; docker compose restart frontend"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Hot sync styles move logo up",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"docker cp .\\frontend\\styles.css situaciones_frontend:/usr/share/nginx/html/styles.css; docker compose restart frontend"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Hot sync styles final nudge",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"docker cp .\\frontend\\styles.css situaciones_frontend:/usr/share/nginx/html/styles.css; docker compose restart frontend"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Hot sync super refresh logout fix",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"docker cp .\\frontend\\super_pages.js situaciones_frontend:/usr/share/nginx/html/super_pages.js; docker cp .\\frontend\\super_users.html situaciones_frontend:/usr/share/nginx/html/super_users.html; docker cp .\\frontend\\super_upload.html situaciones_frontend:/usr/share/nginx/html/super_upload.html; docker cp .\\frontend\\super_audit.html situaciones_frontend:/usr/share/nginx/html/super_audit.html; docker compose restart frontend"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Verify super refresh logout deployed",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"frontend",
+				"sh",
+				"-lc",
+				"grep -n \"isReloadNavigation\\|20260310-refresh-logout\" /usr/share/nginx/html/super_pages.js /usr/share/nginx/html/super_users.html /usr/share/nginx/html/super_upload.html /usr/share/nginx/html/super_audit.html"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Start frontend service",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"up",
+				"-d",
+				"frontend"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Verify super refresh logout deployed after start",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"frontend",
+				"sh",
+				"-lc",
+				"grep -n \"isReloadNavigation\\|20260310-refresh-logout\" /usr/share/nginx/html/super_pages.js /usr/share/nginx/html/super_users.html /usr/share/nginx/html/super_upload.html /usr/share/nginx/html/super_audit.html"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Check compose frontend status",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"ps"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Verify deployed refresh logout markers",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"frontend",
+				"sh",
+				"-lc",
+				"grep -n \"isReloadNavigation\\|20260310-refresh-logout\" /usr/share/nginx/html/super_pages.js /usr/share/nginx/html/super_users.html /usr/share/nginx/html/super_upload.html /usr/share/nginx/html/super_audit.html"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Hot sync super history guard",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"docker cp .\\frontend\\super_pages.js situaciones_frontend:/usr/share/nginx/html/super_pages.js; docker cp .\\frontend\\super_users.html situaciones_frontend:/usr/share/nginx/html/super_users.html; docker cp .\\frontend\\super_upload.html situaciones_frontend:/usr/share/nginx/html/super_upload.html; docker cp .\\frontend\\super_audit.html situaciones_frontend:/usr/share/nginx/html/super_audit.html; docker compose up -d frontend"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Verify new history guard markers",
+			"type": "shell",
+			"command": "docker",
+			"args": [
+				"compose",
+				"exec",
+				"frontend",
+				"sh",
+				"-lc",
+				"grep -n \"isBackForwardNavigation\\|20260310-history-guard\" /usr/share/nginx/html/super_pages.js /usr/share/nginx/html/super_users.html /usr/share/nginx/html/super_upload.html /usr/share/nginx/html/super_audit.html"
+			],
+			"isBackground": false
 		}
 	]
 }

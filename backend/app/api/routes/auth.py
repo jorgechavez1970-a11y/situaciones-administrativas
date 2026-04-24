@@ -17,4 +17,8 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)) -> TokenResponse
         raise HTTPException(status_code=401, detail="Credenciales inválidas")
 
     token = create_access_token(subject=user.username, role=user.role.name)
-    return TokenResponse(access_token=token, role=user.role.name)
+    return TokenResponse(
+        access_token=token,
+        role=user.role.name,
+        password_change_required=bool(user.force_password_change),
+    )

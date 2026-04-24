@@ -10,3 +10,4 @@ class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
     role: str
+    password_change_required: bool = False

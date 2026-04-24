@@ -3,54 +3,69 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Superadmin - Cargue Excel</title>
-    <link rel="stylesheet" href="styles.css?v=20260218l" />
+    <title>Superadmin - Carga Masiva de Información</title>
+    <link rel="stylesheet" href="styles.css?v=20260419-status-ready" />
   </head>
   <body class="internal-page" data-page="upload">
     <header>
       <div class="header-left">
-        <img class="top-logo" src="../imagenes/logo%202.png" alt="Logo institucional" />
-        <span class="top-brand-text">Situaciones Administrativas Especiales</span>
+        <img class="top-logo" src="/status/imagenes/logo_2.png" alt="Logo institucional" />
+        <span class="top-brand-text">Novedades Administrativas Especiales</span>
       </div>
       <div id="sessionInfo"></div>
     </header>
     <main>
-      <section class="super-main-buttons super-width-980" aria-label="Opciones superadministrador">
-        <a class="super-menu-link" href="super_users.html">
-          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/anadir-grupo.png" alt="" /></span>
-          <span class="super-menu-content">
-            <span class="super-menu-title">Usuarios</span>
-            <span class="super-menu-subtitle">Crear usuarios y habilitar/inhabilitar accesos</span>
-          </span>
-          <span class="super-menu-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="super-menu-link" href="super_upload.html">
-          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/archivo.png" alt="" /></span>
-          <span class="super-menu-content">
-            <span class="super-menu-title">Carga de Información</span>
-            <span class="super-menu-subtitle">Reemplazo masivo de información desde archivo</span>
-          </span>
-          <span class="super-menu-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="super-menu-link" href="super_audit.html">
-          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/externo.png" alt="" /></span>
-          <span class="super-menu-content">
-            <span class="super-menu-title">Auditoría</span>
-            <span class="super-menu-subtitle">Consulta de acciones y trazabilidad del sistema</span>
-          </span>
-          <span class="super-menu-arrow" aria-hidden="true">→</span>
-        </a>
-      </section>
+        <div class="status-side-logo-wrap" aria-hidden="true">
+          <img class="status-side-logo" src="/status/imagenes/logo_novedades_administrativas_especiales.png" alt="" />
+        </div>
+
+      <!-- Menú viejo eliminado, solo queda el menú moderno -->
+        <section aria-label="Opciones superadministrador">
+          <div class="super-main-buttons">
+            <a class="super-menu-link" href="super_users.html">
+              <img src="/status/imagenes/anadir-grupo.png" alt="" style="width:1.7rem;height:1.7rem;object-fit:contain;flex-shrink:0;">
+              <span>
+                <span style="display:block;font-weight:700;font-size:1.02rem;line-height:1.1;">Usuarios</span>
+                <span style="display:block;font-size:0.82rem;line-height:1.1;color:#f0f0f0;font-weight:400;">Crear usuarios y habilitar/inhabilitar accesos</span>
+              </span>
+            </a>
+            <a class="super-menu-link" href="super_upload.html">
+              <img src="/status/imagenes/archivo.png" alt="" style="width:1.7rem;height:1.7rem;object-fit:contain;flex-shrink:0;">
+              <span>
+                <span style="display:block;font-weight:700;font-size:1.02rem;line-height:1.1;">Carga Masiva de Información desde Archivo</span>
+              </span>
+            </a>
+            <a class="super-menu-link" href="super_audit.html">
+              <img src="/status/imagenes/externo.png" alt="" style="width:1.7rem;height:1.7rem;object-fit:contain;flex-shrink:0;">
+              <span>
+                <span style="display:block;font-weight:700;font-size:1.02rem;line-height:1.1;">Auditoría</span>
+                <span style="display:block;font-size:0.82rem;line-height:1.1;color:#f0f0f0;font-weight:400;">Consulta de acciones y trazabilidad del sistema</span>
+              </span>
+            </a>
+          </div>
+        </section>
 
       <section class="card upload-mass-card super-width-980">
-        <h2>Carga masiva de Datos</h2>
+        <h2>Carga Masiva de Información desde Archivo</h2>
         <form id="replaceForm">
-          <label class="replace-file-label">Archivo Excel completo <input type="file" name="file" accept=".xlsx" required /></label>
-          <button type="submit">Ejecutar reemplazo</button>
+          <label class="replace-file-label">Archivo Excel <input type="file" name="file" accept=".xlsx" required /></label>
+          <div class="upload-actions-row">
+            <button id="previewImportBtn" type="submit">Analizar archivo</button>
+            <button id="executeImportBtn" type="button">Importar registros</button>
+          </div>
         </form>
       </section>
+
+      <section id="uploadPreviewCard" class="card super-width-980 upload-preview-card hidden">
+        <h3>Resultado del análisis</h3>
+        <div id="uploadPreviewSummary" class="upload-preview-summary"></div>
+        <div id="uploadConflictList" class="upload-conflict-list"></div>
+      </section>
+
       <div id="pageMessage" class="page-status-text upload-status-text"></div>
     </main>
-    <script src="super_pages.js?v=20260220-upload-file-reset-1"></script>
+    <script src="super_pages.js?v=20260419-status-ready"></script>
   </body>
 </html>
+
+

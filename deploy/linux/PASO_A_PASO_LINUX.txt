@@ -25,7 +25,8 @@ cp .env.prod.example .env.prod
 --------------------------------------------------
 Editar en .env.dev y .env.prod:
 - SECRET_KEY
-- DEFAULT_SUPERADMIN_PASSWORD
+- TRUSTED_HOSTS
+- DEFAULT_SUPERADMIN_PASSWORD (solo si vas a bootstrapear una base vacía)
 - POSTGRES_PASSWORD
 - CORS_ORIGINS (si cambia dominio/puerto)
 - Puertos (si tu servidor ya usa 5432/8000/8080)
@@ -94,6 +95,7 @@ curl -I http://127.0.0.1:8081
 8. Operación recomendada
 --------------------------------------------------
 - No usar credenciales por defecto en producción.
+- Rotar cualquier clave bootstrap de superadministrador después del primer ingreso.
 - Hacer backup periódico de PostgreSQL.
 - Exponer por HTTPS detrás de reverse proxy (Nginx/Traefik).
 - Restringir puertos con firewall.

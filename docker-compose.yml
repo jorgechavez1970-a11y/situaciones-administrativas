@@ -30,13 +30,14 @@ services:
         condition: service_healthy
     environment:
       APP_NAME: Situaciones Administrativas API
-      ENV: prod
-      SECRET_KEY: change_this_super_secret_key
+      ENV: localprod
+      SECRET_KEY: local-compose-prod-secret-not-for-server-use-20260419
       ACCESS_TOKEN_EXPIRE_MINUTES: 120
+      TRUSTED_HOSTS: localhost,127.0.0.1
       DATABASE_URL: postgresql+psycopg://postgres:postgres@postgres:5432/situaciones_db
       CORS_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
-      DEFAULT_SUPERADMIN_USERNAME: superadmin
-      DEFAULT_SUPERADMIN_PASSWORD: SuperAdmin123!
+      DEFAULT_SUPERADMIN_USERNAME: ${DEFAULT_SUPERADMIN_USERNAME:-}
+      DEFAULT_SUPERADMIN_PASSWORD: ${DEFAULT_SUPERADMIN_PASSWORD:-}
     profiles: ["prod"]
     ports:
       - "8000:8000"
@@ -60,6 +61,7 @@ services:
       ENV: dev
       SECRET_KEY: change_this_super_secret_key
       ACCESS_TOKEN_EXPIRE_MINUTES: 120
+      TRUSTED_HOSTS: localhost,127.0.0.1
       DATABASE_URL: postgresql+psycopg://postgres:postgres@postgres:5432/situaciones_db
       CORS_ORIGINS: http://localhost:8081,http://127.0.0.1:8081
       DEFAULT_SUPERADMIN_USERNAME: superadmin
@@ -80,7 +82,7 @@ services:
   frontend:
     build:
       context: .
-      dockerfile: ./frontend/Dockerfile
+      dockerfile: Dockerfile
     container_name: situaciones_frontend
     restart: unless-stopped
     depends_on:
@@ -89,9 +91,6 @@ services:
     profiles: ["prod"]
     ports:
       - "8080:80"
-    volumes:
-      - ./frontend:/usr/share/nginx/html
-      - ./imagenes:/usr/share/nginx/html/imagenes
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://127.0.0.1/ > /dev/null || exit 1"]
       interval: 15s

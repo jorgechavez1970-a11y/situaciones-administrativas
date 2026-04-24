@@ -32,22 +32,10 @@ def parse_excel_rows(content: bytes) -> list[dict[str, str]]:
 
     headers = [str(value).strip() if value is not None else "" for value in rows[0]]
     headers_with_optional = EXCEL_HEADERS
-    headers_with_optional_legacy = [
-        "Cédula",
-        "Primer Apellido",
-        "Segundo Apellido",
-        "Nombres",
-        "Fecha de Solicitud",
-        "Fecha de Terminación",
-        "Situación Administrativa Especial",
-        "Observaciones",
-        "Soportes Faltantes",
-        "Seguimiento",
-    ]
     headers_without_optional = [header for header in EXCEL_HEADERS if header != "Fecha de Terminación"]
     has_optional_end_date = "Fecha de Terminación" in headers
 
-    if headers not in (headers_with_optional, headers_with_optional_legacy, headers_without_optional):
+    if headers not in (headers_with_optional, headers_without_optional):
         raise HTTPException(
             status_code=400,
             detail="Encabezados inválidos. El archivo debe coincidir exactamente con la plantilla oficial",
@@ -113,15 +101,9 @@ def parse_excel_rows(content: bytes) -> list[dict[str, str]]:
 
         if row_dict["Fecha de Terminación"]:
             try:
-                parsed_end_date = parse_excel_date(row_dict["Fecha de Terminación"])
+                parse_excel_date(row_dict["Fecha de Terminación"])
             except HTTPException:
                 raise HTTPException(status_code=400, detail=f"Fila {index}: fecha inválida en 'Fecha de Terminación'")
-
-            if parsed_end_date > business_today():
-                raise HTTPException(
-                    status_code=400,
-                    detail=f"Fila {index}: la Fecha de Terminación no puede ser posterior a la fecha actual",
-                )
 
         cedula = row_dict["Cédula"]
         current_identity = (

@@ -9,8 +9,9 @@ CREATE TABLE IF NOT EXISTS users (
     password_hash VARCHAR(255) NOT NULL,
     role_id INT NOT NULL REFERENCES roles(id) ON DELETE RESTRICT,
     is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    force_password_change BOOLEAN NOT NULL DEFAULT FALSE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
+  );
 
 CREATE TABLE IF NOT EXISTS situaciones_catalogo (
     id SERIAL PRIMARY KEY,
@@ -35,8 +36,7 @@ CREATE TABLE IF NOT EXISTS situaciones_administrativas (
     CONSTRAINT chk_observaciones_no_vacio CHECK (length(trim("Observaciones")) > 0),
     CONSTRAINT chk_soportes_faltantes_no_vacio CHECK (length(trim("Soportes Faltantes")) > 0),
     CONSTRAINT chk_seguimiento_no_vacio CHECK (length(trim("Seguimiento")) > 0),
-    CONSTRAINT chk_fecha_solicitud_no_futura CHECK ("Fecha de Solicitud" <= (NOW() AT TIME ZONE 'America/Bogota')::date),
-    CONSTRAINT chk_fecha_terminacion_no_futura CHECK ("Fecha de Terminación" IS NULL OR "Fecha de Terminación" <= (NOW() AT TIME ZONE 'America/Bogota')::date)
+    CONSTRAINT chk_fecha_solicitud_no_futura CHECK ("Fecha de Solicitud" <= (NOW() AT TIME ZONE 'America/Bogota')::date)
 );
 
 CREATE TABLE IF NOT EXISTS user_situation_permissions (
@@ -83,5 +83,7 @@ VALUES
     ('Paternidad'),
     ('Discapacidad'),
     ('Judicial'),
-    ('Prepensionado')
+    ('Prepensionado'),
+    ('Retiro Forzoso'),
+    ('Incapacidad')
 ON CONFLICT (nombre) DO NOTHING;

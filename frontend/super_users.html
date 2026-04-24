@@ -4,43 +4,46 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Superadmin - Gestión de usuarios</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20260419-status-ready" />
   </head>
   <body class="internal-page" data-page="users">
     <header>
       <div class="header-left">
-        <img class="top-logo" src="../imagenes/logo%202.png" alt="Logo institucional" />
-        <span class="top-brand-text">Situaciones Administrativas Especiales</span>
+        <img class="top-logo" src="/status/imagenes/logo_2.png" alt="Logo institucional" />
+        <span class="top-brand-text">Novedades Administrativas Especiales</span>
       </div>
       <div id="sessionInfo"></div>
     </header>
     <main>
-      <section class="super-main-buttons" aria-label="Opciones superadministrador">
-        <a class="super-menu-link" href="super_users.html">
-          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/anadir-grupo.png" alt="" /></span>
-          <span class="super-menu-content">
-            <span class="super-menu-title">Usuarios</span>
-            <span class="super-menu-subtitle">Crear usuarios y habilitar/inhabilitar accesos</span>
-          </span>
-          <span class="super-menu-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="super-menu-link" href="super_upload.html">
-          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/archivo.png" alt="" /></span>
-          <span class="super-menu-content">
-            <span class="super-menu-title">Carga de Información</span>
-            <span class="super-menu-subtitle">Reemplazo masivo de información desde archivo</span>
-          </span>
-          <span class="super-menu-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="super-menu-link" href="super_audit.html">
-          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/externo.png" alt="" /></span>
-          <span class="super-menu-content">
-            <span class="super-menu-title">Auditoría</span>
-            <span class="super-menu-subtitle">Consulta de acciones y trazabilidad del sistema</span>
-          </span>
-          <span class="super-menu-arrow" aria-hidden="true">→</span>
-        </a>
-      </section>
+        <div class="status-side-logo-wrap" aria-hidden="true">
+          <img class="status-side-logo" src="/status/imagenes/logo_novedades_administrativas_especiales.png" alt="" />
+        </div>
+
+      <!-- Menú viejo eliminado, solo queda el menú moderno -->
+        <section aria-label="Opciones superadministrador">
+          <div class="super-main-buttons">
+            <a class="super-menu-link" href="super_users.html">
+              <img src="/status/imagenes/anadir-grupo.png" alt="" style="width:1.7rem;height:1.7rem;object-fit:contain;flex-shrink:0;">
+              <span>
+                <span style="display:block;font-weight:700;font-size:1.02rem;line-height:1.1;">Usuarios</span>
+                <span style="display:block;font-size:0.82rem;line-height:1.1;color:#f0f0f0;font-weight:400;">Crear usuarios y habilitar/inhabilitar accesos</span>
+              </span>
+            </a>
+            <a class="super-menu-link" href="super_upload.html">
+              <img src="/status/imagenes/archivo.png" alt="" style="width:1.7rem;height:1.7rem;object-fit:contain;flex-shrink:0;">
+              <span>
+                <span style="display:block;font-weight:700;font-size:1.02rem;line-height:1.1;">Carga Masiva de Información desde Archivo</span>
+              </span>
+            </a>
+            <a class="super-menu-link" href="super_audit.html">
+              <img src="/status/imagenes/externo.png" alt="" style="width:1.7rem;height:1.7rem;object-fit:contain;flex-shrink:0;">
+              <span>
+                <span style="display:block;font-weight:700;font-size:1.02rem;line-height:1.1;">Auditoría</span>
+                <span style="display:block;font-size:0.82rem;line-height:1.1;color:#f0f0f0;font-weight:400;">Consulta de acciones y trazabilidad del sistema</span>
+              </span>
+            </a>
+          </div>
+        </section>
 
       <section class="card users-crud-card">
         <h2>Gestión de Usuarios</h2>
@@ -50,6 +53,7 @@
             <button type="button" class="crud-menu-btn" data-panel="crudReadPanel">Consultar</button>
             <button type="button" class="crud-menu-btn" data-panel="crudUpdatePanel">Actualizar</button>
             <button type="button" class="crud-menu-btn" data-panel="crudDeletePanel">Eliminar</button>
+            <button type="button" class="crud-menu-btn" data-panel="crudAdminPasswordResetPanel">Restaurar contraseña Admin</button>
             <button type="button" class="crud-menu-btn" data-panel="crudPasswordPanel">Cambiar contraseña</button>
           </nav>
 
@@ -64,20 +68,34 @@
                     <option value="administrador">Administrador</option>
                   </select>
                 </label>
-                <p class="form-required-note">Todos los campos son obligatorios.</p>
+                <label>Contraseña
+                  <div class="password-field">
+                    <input type="password" name="password" minlength="8" required />
+                    <button class="password-toggle-btn" type="button" data-toggle-password data-target-name="password" aria-label="Mostrar contraseña" title="Mostrar contraseña"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22"><path d="M2 12C3.8 8.7 7.3 6 12 6C16.7 6 20.2 8.7 22 12C20.2 15.3 16.7 18 12 18C7.3 18 3.8 15.3 2 12Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg></button>
+                  </div>
+                </label>
+                <p class="form-required-note">Todos los campos son obligatorios. Contraseña con mínimo 8 caracteres, mayúscula, minúscula, número y símbolo.</p>
                 <button type="submit">Crear usuario</button>
               </form>
             </section>
 
             <section id="crudReadPanel" class="crud-panel hidden">
-              <button id="loadUsersBtn" type="button">Cargar usuarios</button>
+              <div id="readUsersSearchWrapper" class="hidden users-search-wrapper">
+                <input type="text" id="readUsersSearchInput" class="users-search-input" placeholder="Buscar por nombre de usuario..." />
+                <span id="readUsersSearchCount" class="users-search-count"></span>
+              </div>
+              <div id="readUsersSummary" class="hidden users-summary-info"></div>
               <div id="readUsersTableWrapper" class="hidden users-table-wrapper">
                 <table id="readUsersTable"></table>
               </div>
             </section>
 
             <section id="crudUpdatePanel" class="crud-panel hidden">
-              <button id="loadUsersUpdateBtn" type="button">Cargar usuarios para actualizar</button>
+              <div id="updateUsersSearchWrapper" class="hidden users-search-wrapper">
+                <input type="text" id="updateUsersSearchInput" class="users-search-input" placeholder="Buscar por nombre de usuario..." />
+                <span id="updateUsersSearchCount" class="users-search-count"></span>
+              </div>
+              <div id="updateUsersSummary" class="hidden users-summary-info"></div>
               <div id="updateUsersTableWrapper" class="hidden users-table-wrapper">
                 <table id="updateUsersTable"></table>
               </div>
@@ -93,25 +111,43 @@
               </form>
             </section>
 
+            <section id="crudAdminPasswordResetPanel" class="crud-panel hidden">
+              <form id="adminPasswordResetForm">
+                <label>Administrador
+                  <select name="admin_user_id" id="adminPasswordResetUserSelect" required>
+                    <option value="" selected disabled>Seleccione un administrador</option>
+                  </select>
+                </label>
+                <label>Nueva contraseña
+                  <div class="password-field">
+                    <input type="password" name="admin_reset_new_password" minlength="8" required />
+                    <button class="password-toggle-btn" type="button" data-toggle-password data-target-name="admin_reset_new_password" aria-label="Mostrar contraseña" title="Mostrar contraseña"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22"><path d="M2 12C3.8 8.7 7.3 6 12 6C16.7 6 20.2 8.7 22 12C20.2 15.3 16.7 18 12 18C7.3 18 3.8 15.3 2 12Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg></button>
+                  </div>
+                </label>
+                <p class="form-required-note">Esta opción solo aplica para cuentas con rol Administrador. La nueva contraseña debe incluir mayúscula, minúscula, número y símbolo. El administrador deberá cambiarla en su próximo inicio de sesión.</p>
+                <button type="submit">Restaurar contraseña de administrador</button>
+              </form>
+            </section>
+
             <section id="crudPasswordPanel" class="crud-panel hidden">
-              <p class="form-required-note">El cambio de contraseña aplica únicamente para la cuenta del superadministrador actualmente autenticado.</p>
+                <p class="form-required-note">El cambio de contraseña aplica únicamente para la cuenta del superadministrador actualmente autenticado.</p>
               <form id="changePasswordForm">
                 <label>Contraseña anterior
                   <div class="password-field">
                     <input type="password" name="current_password" minlength="8" required />
-                    <button class="password-toggle-btn" type="button" data-toggle-password data-target-name="current_password" aria-label="Mostrar contraseña" title="Mostrar contraseña">👁️</button>
+                    <button class="password-toggle-btn" type="button" data-toggle-password data-target-name="current_password" aria-label="Mostrar contraseña" title="Mostrar contraseña"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22"><path d="M2 12C3.8 8.7 7.3 6 12 6C16.7 6 20.2 8.7 22 12C20.2 15.3 16.7 18 12 18C7.3 18 3.8 15.3 2 12Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg></button>
                   </div>
                 </label>
                 <label>Nueva contraseña
                   <div class="password-field">
                     <input type="password" name="new_password" minlength="8" required />
-                    <button class="password-toggle-btn" type="button" data-toggle-password data-target-name="new_password" aria-label="Mostrar contraseña" title="Mostrar contraseña">👁️</button>
+                    <button class="password-toggle-btn" type="button" data-toggle-password data-target-name="new_password" aria-label="Mostrar contraseña" title="Mostrar contraseña"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22"><path d="M2 12C3.8 8.7 7.3 6 12 6C16.7 6 20.2 8.7 22 12C20.2 15.3 16.7 18 12 18C7.3 18 3.8 15.3 2 12Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg></button>
                   </div>
                 </label>
                 <label>Confirmar nueva contraseña
                   <div class="password-field">
                     <input type="password" name="confirm_new_password" minlength="8" required />
-                    <button class="password-toggle-btn" type="button" data-toggle-password data-target-name="confirm_new_password" aria-label="Mostrar contraseña" title="Mostrar contraseña">👁️</button>
+                    <button class="password-toggle-btn" type="button" data-toggle-password data-target-name="confirm_new_password" aria-label="Mostrar contraseña" title="Mostrar contraseña"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22"><path d="M2 12C3.8 8.7 7.3 6 12 6C16.7 6 20.2 8.7 22 12C20.2 15.3 16.7 18 12 18C7.3 18 3.8 15.3 2 12Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg></button>
                   </div>
                 </label>
                 <p class="form-required-note">Para cambiar la contraseña debe digitar la contraseña anterior correcta. La nueva debe incluir mayúscula, minúscula, número y símbolo, y no puede iniciar ni terminar con espacios.</p>
@@ -124,6 +160,8 @@
 
       <div id="pageMessage" class="page-status-text"></div>
     </main>
-    <script src="super_pages.js?v=20260223-superadmin-only-password"></script>
+    <script src="super_pages.js?v=20260419-status-ready"></script>
   </body>
 </html>
+
+

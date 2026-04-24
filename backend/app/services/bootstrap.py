@@ -26,17 +26,20 @@ def bootstrap_catalogs_and_roles(db: Session) -> None:
     db.flush()
 
     settings = get_settings()
+    bootstrap_credentials = settings.bootstrap_superadmin_credentials
     existing_superadmin = db.scalar(
         select(User).join(Role, User.role_id == Role.id).where(Role.name == "superadministrador")
     )
-    if not existing_superadmin:
+    if not existing_superadmin and bootstrap_credentials:
         superadmin_role = db.scalar(select(Role).where(Role.name == "superadministrador"))
+        username, password = bootstrap_credentials
         db.add(
             User(
-                username=settings.DEFAULT_SUPERADMIN_USERNAME,
-                password_hash=get_password_hash(settings.DEFAULT_SUPERADMIN_PASSWORD),
+                username=username,
+                password_hash=get_password_hash(password),
                 role_id=superadmin_role.id,
                 is_active=True,
+                force_password_change=False,
             )
         )
 

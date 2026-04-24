@@ -58,8 +58,8 @@ echo.
 echo Aplicacion lista para usar.
 echo Frontend: http://localhost:8080
 echo API:      http://localhost:8000
-echo Usuario:  superadmin
-echo Clave:    SuperAdmin123!
+echo Nota: si es una base nueva, configura primero las credenciales bootstrap
+echo       mediante variables de entorno o usa el perfil de desarrollo controlado.
 echo.
 
 if "%WEB_STATUS%"=="200" (

@@ -1,8 +1,32 @@
 from datetime import date
+from typing import Literal
 
-from pydantic import BaseModel, Field, field_validator
-from app.services.situation_normalizer import canonicalize_situacion
+from pydantic import BaseModel, Field, field_validator, model_validator
+
 from app.services.date_utils import business_today
+from app.services.situation_normalizer import canonicalize_situacion
+
+
+class PersonalIdentityData(BaseModel):
+    primer_apellido: str = Field(min_length=1, max_length=100)
+    segundo_apellido: str | None = Field(default=None, max_length=100)
+    nombres: str = Field(min_length=1, max_length=150)
+
+    @field_validator("primer_apellido", "nombres")
+    @classmethod
+    def validate_required_identity_text(cls, value: str) -> str:
+        normalized = " ".join(value.strip().split())
+        if not normalized:
+            raise ValueError("El campo es obligatorio")
+        return normalized
+
+    @field_validator("segundo_apellido")
+    @classmethod
+    def normalize_optional_identity_text(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        normalized = " ".join(value.strip().split())
+        return normalized or None
 
 
 class SituationBase(BaseModel):
@@ -37,19 +61,13 @@ class SituationBase(BaseModel):
 
 class SituationCreate(SituationBase):
     confirmar_unificacion_datos_personales: bool = False
+    estrategia_unificacion_datos_personales: Literal["existing", "requested"] | None = None
 
     @field_validator("fecha_solicitud")
     @classmethod
     def validate_fecha_not_future(cls, value: date) -> date:
         if value > business_today():
             raise ValueError("La fecha de solicitud no puede ser posterior a la fecha actual")
-        return value
-
-    @field_validator("fecha_terminacion")
-    @classmethod
-    def validate_fecha_terminacion_not_future(cls, value: date | None) -> date | None:
-        if value is not None and value > business_today():
-            raise ValueError("La fecha de terminación no puede ser posterior a la fecha actual")
         return value
 
 
@@ -63,6 +81,7 @@ class SituationUpdate(BaseModel):
     observaciones: str = Field(min_length=1)
     soportes_faltantes: str = Field(min_length=1)
     seguimiento: str = Field(min_length=1)
+    motivo: str = Field(min_length=3, max_length=255)
 
     @field_validator("situacion_administrativa_especial")
     @classmethod
@@ -74,13 +93,6 @@ class SituationUpdate(BaseModel):
     def validate_fecha_not_future(cls, value: date) -> date:
         if value > business_today():
             raise ValueError("La fecha de solicitud no puede ser posterior a la fecha actual")
-        return value
-
-    @field_validator("fecha_terminacion")
-    @classmethod
-    def validate_fecha_terminacion_not_future(cls, value: date | None) -> date | None:
-        if value is not None and value > business_today():
-            raise ValueError("La fecha de terminación no puede ser posterior a la fecha actual")
         return value
 
 
@@ -104,6 +116,61 @@ class CedulaBatchRequest(BaseModel):
         return cleaned
 
 
+class SituationDeleteRequest(BaseModel):
+    motivo: str = Field(min_length=3, max_length=255)
+
+
 class CedulasExcelSearchResponse(BaseModel):
     encontrados: list[SituationResponse]
     no_encontrados: list[str]
+
+
+class ExcelImportConflictPreview(BaseModel):
+    cedula: str
+    uploaded_rows_count: int
+    existing_records_count: int
+    existing_variants_count: int
+    existing_identity: PersonalIdentityData
+    uploaded_identity: PersonalIdentityData
+
+
+class ExcelImportPreviewResponse(BaseModel):
+    total_filas: int
+    total_cedulas_archivo: int
+    total_cedulas_nuevas: int
+    total_cedulas_existentes: int
+    total_conflictos: int
+    conflictos: list[ExcelImportConflictPreview]
+
+
+class ExcelImportResolution(BaseModel):
+    cedula: str
+    strategy: Literal["database", "uploaded", "manual"]
+    primer_apellido: str | None = Field(default=None, max_length=100)
+    segundo_apellido: str | None = Field(default=None, max_length=100)
+    nombres: str | None = Field(default=None, max_length=150)
+
+    @model_validator(mode="after")
+    def validate_manual_fields(self) -> "ExcelImportResolution":
+        if self.strategy != "manual":
+            return self
+
+        required_values = [self.primer_apellido, self.nombres]
+        if any(value is None or not str(value).strip() for value in required_values):
+            raise ValueError("La resolución manual exige primer apellido y nombres")
+
+        self.primer_apellido = " ".join(str(self.primer_apellido).strip().split())
+        self.nombres = " ".join(str(self.nombres).strip().split())
+        self.segundo_apellido = " ".join(str(self.segundo_apellido or "").strip().split()) or None
+        return self
+
+
+class ExcelImportResultResponse(BaseModel):
+    exitoso: bool
+    filas_procesadas: int
+    registros_insertados: int
+    registros_existentes_actualizados: int
+    conflictos_resueltos: int
+    estrategias_aplicadas: dict[str, int]
+    cedulas_unificadas: list[str]
+    resumen: str

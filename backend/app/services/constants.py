@@ -10,6 +10,8 @@ SITUACIONES_PERMITIDAS = [
     "Discapacidad",
     "Judicial",
     "Prepensionado",
+    "Retiro Forzoso",
+    "Incapacidad",
 ]
 
 EXCEL_HEADERS = [

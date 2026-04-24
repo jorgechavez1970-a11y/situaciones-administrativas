@@ -1,0 +1,284 @@
+﻿F                                                                        [100%]
+================================== FAILURES ===================================
+_______ test_import_from_excel_manual_strategy_requires_required_fields _______
+
+raw_value = '[{"cedula":"7766778899","strategy":"manual","primer_apellido":"","nombres":""}]'
+
+    def parse_import_resolutions(raw_value: str) -> dict[str, ExcelImportResolution]:
+        if not raw_value.strip():
+            return {}
+    
+        try:
+            payload = json.loads(raw_value)
+        except json.JSONDecodeError as exc:
+            raise HTTPException(status_code=400, detail=f"Resoluciones invßlidas: {exc.msg}")
+    
+        try:
+>           resolutions = TypeAdapter(list[ExcelImportResolution]).validate_python(payload)
+
+app\api\routes\situations.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = TypeAdapter(list[ExcelImportResolution])
+object = [{'cedula': '7766778899', 'nombres': '', 'primer_apellido': '', 'strategy': 'manual'}]
+
+    def validate_python(
+        self,
+        object: Any,
+        /,
+        *,
+        strict: bool | None = None,
+        extra: ExtraValues | None = None,
+        from_attributes: bool | None = None,
+        context: Any | None = None,
+        experimental_allow_partial: bool | Literal['off', 'on', 'trailing-strings'] = False,
+        by_alias: bool | None = None,
+        by_name: bool | None = None,
+    ) -> T:
+        """Validate a Python object against the model.
+    
+        Args:
+            object: The Python object to validate against the model.
+            strict: Whether to strictly check types.
+            extra: Whether to ignore, allow, or forbid extra data during model validation.
+                See the [`extra` configuration value][pydantic.ConfigDict.extra] for details.
+            from_attributes: Whether to extract data from object attributes.
+            context: Additional context to pass to the validator.
+            experimental_allow_partial: **Experimental** whether to enable
+                [partial validation](../concepts/experimental.md#partial-validation), e.g. to process streams.
+                * False / 'off': Default behavior, no partial validation.
+                * True / 'on': Enable partial validation.
+                * 'trailing-strings': Enable partial validation and allow trailing strings in the input.
+            by_alias: Whether to use the field's alias when validating against the provided input data.
+            by_name: Whether to use the field's name when validating against the provided input data.
+    
+        !!! note
+            When using `TypeAdapter` with a Pydantic `dataclass`, the use of the `from_attributes`
+            argument is not supported.
+    
+        Returns:
+            The validated object.
+        """
+        if by_alias is False and by_name is not True:
+            raise PydanticUserError(
+                'At least one of `by_alias` or `by_name` must be set to True.',
+                code='validate-by-alias-and-name-false',
+            )
+    
+>       return self.validator.validate_python(
+            object,
+            strict=strict,
+            extra=extra,
+            from_attributes=from_attributes,
+            context=context,
+            allow_partial=experimental_allow_partial,
+            by_alias=by_alias,
+            by_name=by_name,
+        )
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for list[function-after[validate_manual_fields(), ExcelImportResolution]]
+E       0
+E         Value error, La resoluci¾n manual exige primer apellido y nombres [type=value_error, input_value={'cedula': '7766778899', ...ido': '', 'nombres': ''}, input_type=dict]
+E           For further information visit https://errors.pydantic.dev/2.12/v/value_error
+
+..\.venv\Lib\site-packages\pydantic\type_adapter.py:441: ValidationError
+
+During handling of the above exception, another exception occurred:
+
+scope = {'app': <fastapi.applications.FastAPI object at 0x0000016A98EB34D0>, 'client': ('testclient', 50000), 'endpoint': <function import_data_from_excel at 0x0000016A99430860>, 'extensions': {'http.response.debug': {}}, ...}
+receive = <function _TestClientTransport.handle_request.<locals>.receive at 0x0000016A995D0D60>
+send = <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000016A9961F6A0>
+
+    async def wrapped_app(scope: Scope, receive: Receive, send: Send) -> None:
+        response_started = False
+    
+        async def sender(message: Message) -> None:
+            nonlocal response_started
+    
+            if message["type"] == "http.response.start":
+                response_started = True
+            await send(message)
+    
+        try:
+>           await app(scope, receive, sender)
+
+..\.venv\Lib\site-packages\starlette\_exception_handler.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\.venv\Lib\site-packages\starlette\routing.py:75: in app
+    response = await f(request)
+..\.venv\Lib\site-packages\fastapi\routing.py:302: in app
+    raw_response = await run_endpoint_function(
+..\.venv\Lib\site-packages\fastapi\routing.py:215: in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+..\.venv\Lib\site-packages\starlette\concurrency.py:38: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+..\.venv\Lib\site-packages\anyio\to_thread.py:63: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+..\.venv\Lib\site-packages\anyio\_backends\_asyncio.py:2502: in run_sync_in_worker_thread
+    return await future
+..\.venv\Lib\site-packages\anyio\_backends\_asyncio.py:986: in run
+    result = context.run(func, *args)
+app\api\routes\situations.py:553: in import_data_from_excel
+    resolutions_by_cedula = parse_import_resolutions(resolutions_json)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+raw_value = '[{"cedula":"7766778899","strategy":"manual","primer_apellido":"","nombres":""}]'
+
+    def parse_import_resolutions(raw_value: str) -> dict[str, ExcelImportResolution]:
+        if not raw_value.strip():
+            return {}
+    
+        try:
+            payload = json.loads(raw_value)
+        except json.JSONDecodeError as exc:
+            raise HTTPException(status_code=400, detail=f"Resoluciones invßlidas: {exc.msg}")
+    
+        try:
+            resolutions = TypeAdapter(list[ExcelImportResolution]).validate_python(payload)
+        except ValidationError as exc:
+>           raise HTTPException(status_code=400, detail=exc.errors())
+E           fastapi.exceptions.HTTPException: 400: [{'type': 'value_error', 'loc': (0,), 'msg': 'Value error, La resoluci¾n manual exige primer apellido y nombres', 'input': {'cedula': '7766778899', 'strategy': 'manual', 'primer_apellido': '', 'nombres': ''}, 'ctx': {'error': ValueError('La resoluci¾n manual exige primer apellido y nombres')}, 'url': 'https://errors.pydantic.dev/2.12/v/value_error'}]
+
+app\api\routes\situations.py:188: HTTPException
+
+During handling of the above exception, another exception occurred:
+
+client = <starlette.testclient.TestClient object at 0x0000016A97B86D50>
+
+    def test_import_from_excel_manual_strategy_requires_required_fields(client):
+        admin_token = create_admin_token(client)
+        super_token = login(client, "superadmin", "SuperAdmin123!")
+        cedula = "7766778899"
+    
+        create_initial = client.post(
+            "/api/situaciones",
+            json={
+                "cedula": cedula,
+                "primer_apellido": "GarcÝa",
+                "segundo_apellido": "Luna",
+                "nombres": "MarÝa",
+                "fecha_solicitud": "2026-02-03",
+                "situacion_administrativa_especial": "Salud",
+                "observaciones": "Observaci¾n inicial",
+                "soportes_faltantes": "Ninguno",
+                "seguimiento": "Pendiente",
+            },
+            headers=auth_headers(admin_token),
+        )
+        assert create_initial.status_code == 200
+    
+        resolutions_json = '[{"cedula":"7766778899","strategy":"manual","primer_apellido":"","nombres":""}]'
+>       import_response = client.post(
+            "/api/situaciones/import-from-excel",
+            data={"confirm_import": "true", "resolutions_json": resolutions_json},
+            files={
+                "file": (
+                    "carga_conflicto_bd.xlsx",
+                    create_excel_for_existing_conflict(cedula),
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                )
+            },
+            headers=auth_headers(super_token),
+        )
+
+tests\test_api.py:887: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\.venv\Lib\site-packages\starlette\testclient.py:552: in post
+    return super().post(
+..\.venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+..\.venv\Lib\site-packages\starlette\testclient.py:451: in request
+    return super().request(
+..\.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+..\.venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+..\.venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+..\.venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+..\.venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+..\.venv\Lib\site-packages\starlette\testclient.py:354: in handle_request
+    raise exc
+..\.venv\Lib\site-packages\starlette\testclient.py:351: in handle_request
+    portal.call(self.app, scope, receive, send)
+..\.venv\Lib\site-packages\anyio\from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+..\.venv\Lib\site-packages\anyio\from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+..\.venv\Lib\site-packages\fastapi\applications.py:1054: in __call__
+    await super().__call__(scope, receive, send)
+..\.venv\Lib\site-packages\starlette\applications.py:113: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\.venv\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\.venv\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\.venv\Lib\site-packages\starlette\middleware\cors.py:85: in __call__
+    await self.app(scope, receive, send)
+..\.venv\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\.venv\Lib\site-packages\starlette\routing.py:716: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\.venv\Lib\site-packages\starlette\routing.py:736: in app
+    await route.handle(scope, receive, send)
+..\.venv\Lib\site-packages\starlette\routing.py:290: in handle
+    await self.app(scope, receive, send)
+..\.venv\Lib\site-packages\starlette\routing.py:78: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\.venv\Lib\site-packages\starlette\_exception_handler.py:59: in wrapped_app
+    response = await handler(conn, exc)
+..\.venv\Lib\site-packages\fastapi\exception_handlers.py:15: in http_exception_handler
+    return JSONResponse(
+..\.venv\Lib\site-packages\starlette\responses.py:190: in __init__
+    super().__init__(content, status_code, headers, media_type, background)
+..\.venv\Lib\site-packages\starlette\responses.py:47: in __init__
+    self.body = self.render(content)
+..\.venv\Lib\site-packages\starlette\responses.py:193: in render
+    return json.dumps(
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\json\__init__.py:238: in dumps
+    **kw).encode(obj)
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\json\encoder.py:200: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\json\encoder.py:258: in iterencode
+    return _iterencode(o, 0)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <json.encoder.JSONEncoder object at 0x0000016A99667F50>
+o = ValueError('La resoluci¾n manual exige primer apellido y nombres')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type ValueError is not JSON serializable
+
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\json\encoder.py:180: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_api.py::test_import_from_excel_manual_strategy_requires_required_fields
+1 failed in 15.78s

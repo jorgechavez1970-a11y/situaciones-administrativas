@@ -1,6 +1,6 @@
-# Backend - Situaciones Administrativas Especiales
+# Backend - Novedades Administrativas Especiales
 
-API REST con FastAPI + PostgreSQL, autenticación JWT, RBAC por rol y permisos granulares por Situación Administrativa Especial.
+API REST con FastAPI + PostgreSQL, autenticación JWT, RBAC por rol y permisos granulares por Novedad Administrativa Especial.
 
 ## Requisitos
 
@@ -42,7 +42,7 @@ Se crea automáticamente si no existe:
 - Usuario: valor de `DEFAULT_SUPERADMIN_USERNAME`
 - Contraseña: valor de `DEFAULT_SUPERADMIN_PASSWORD`
 
-Cámbiela en `.env` antes de producción.
+En producción es opcional. Si la usa para inicializar una base vacía, defina una clave temporal fuerte y rótela al primer ingreso.
 
 ## Endpoints principales
 

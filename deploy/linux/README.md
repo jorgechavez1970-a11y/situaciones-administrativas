@@ -19,7 +19,7 @@ cp .env.dev.example .env.dev
 cp .env.prod.example .env.prod
 ```
 
-Edite claves y contraseñas antes de usar `prod`.
+Edite claves, `TRUSTED_HOSTS`, `CORS_ORIGINS` y cualquier bootstrap de superadministrador antes de usar `prod`.
 
 ## 2) Levantar ambiente de desarrollo
 
@@ -44,6 +44,12 @@ Servicios:
 
 - Frontend: `http://localhost:8080`
 - API: `http://localhost:8000`
+
+Importante:
+
+- `SECRET_KEY` debe ser propia, larga y aleatoria.
+- `TRUSTED_HOSTS` debe listar los hosts reales del servidor.
+- `DEFAULT_SUPERADMIN_USERNAME` y `DEFAULT_SUPERADMIN_PASSWORD` son opcionales en `prod`; si se usan para una base vacía, deben rotarse después del primer ingreso.
 
 ## Comandos útiles
 

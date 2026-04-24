@@ -3,34 +3,39 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Situaciones Administrativas Especiales</title>
-    <link rel="stylesheet" href="styles.css?v=20260219h" />
+    <title>Novedades Administrativas Especiales</title>
+    <link rel="stylesheet" href="styles.css?v=20260419-status-ready" />
   </head>
   <body>
-    <img class="login-page-logo" src="../imagenes/logo%202.png" alt="Logo institucional" />
+    <img class="login-page-logo" src="/status/imagenes/logo_2.png" alt="Logo institucional" />
+    <img class="login-page-logo login-page-logo--right" src="/status/imagenes/logo_novedades_administrativas_especiales_fondo_azul.png?v=20260309b" alt="Logo Novedades Administrativas Especiales" />
     <header>
       <div class="header-left">
-        <img class="top-logo" src="../imagenes/logo%202.png" alt="Logo institucional" />
-        <span class="top-brand-text">Situaciones Administrativas Especiales</span>
+        <img class="top-logo" src="/status/imagenes/logo_2.png" alt="Logo institucional" />
+        <span class="top-brand-text">Novedades Administrativas Especiales</span>
       </div>
       <div id="sessionInfo"></div>
     </header>
 
     <main>
+      <div class="status-side-logo-wrap" aria-hidden="true">
+        <img class="status-side-logo" src="/status/imagenes/logo_novedades_administrativas_especiales.png" alt="" />
+      </div>
+
       <section id="loginSection" class="card">
         <h2 class="login-title">
           <span class="login-title-main">
-            <img class="login-lock" src="../imagenes/candado.png" alt="Candado" />
+            <img class="login-lock" src="/status/imagenes/candado.png" alt="Candado" />
             <span>Acceso</span>
           </span>
-          <span class="login-title-sub">Situaciones Administrativas Especiales</span>
+          <span class="login-title-sub">STATUS - Registro y Consulta de Novedades Administrativas Especiales</span>
         </h2>
         <form id="loginForm" onsubmit="event.preventDefault(); return false;">
           <label>Usuario <input name="username" required /></label>
-          <label>Contraseña
+          <label>Contrase&ntilde;a
             <div class="password-field">
               <input id="loginPassword" type="password" name="password" required />
-              <button id="togglePassword" class="password-toggle-btn" type="button" aria-label="Mostrar contraseña" title="Mostrar contraseña">
+              <button id="togglePassword" class="password-toggle-btn" type="button" aria-label="Mostrar contrase&ntilde;a" title="Mostrar contrase&ntilde;a">
                 <span class="eye-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M2 12C3.8 8.7 7.3 6 12 6C16.7 6 20.2 8.7 22 12C20.2 15.3 16.7 18 12 18C7.3 18 3.8 15.3 2 12Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -45,145 +50,256 @@
         </form>
       </section>
 
-      <section id="internalMenuSection" class="super-main-buttons hidden" aria-label="Menú principal interno">
-        <a class="super-menu-link internal-menu-link" href="#" data-target="searchSection">
-          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/analisis-de-informacion.png" alt="" /></span>
-          <span class="super-menu-content">
-            <span class="super-menu-title">Búsqueda de Información</span>
-            <span class="super-menu-subtitle">Consulta por cédula, archivo o filtros avanzados</span>
+      <section id="forcePasswordSection" class="card hidden">
+        <h2 class="login-title">
+          <span class="login-title-main">
+            <img class="login-lock" src="/status/imagenes/candado.png" alt="Candado" />
+            <span>Cambio Obligatorio de Contrase&ntilde;a</span>
           </span>
-          <span class="super-menu-arrow" aria-hidden="true">→</span>
+          <span class="login-title-sub">Por seguridad, debe cambiar su contrase&ntilde;a antes de ingresar al sistema.</span>
+        </h2>
+        <form id="forcePasswordForm" onsubmit="event.preventDefault(); return false;">
+          <label>Contrase&ntilde;a actual
+            <div class="password-field">
+              <input id="forceCurrentPassword" type="password" name="current_password" minlength="8" required />
+              <button id="toggleForceCurrentPassword" class="password-toggle-btn" type="button" aria-label="Mostrar contrase&ntilde;a actual" title="Mostrar contrase&ntilde;a actual">
+                <span class="eye-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 12C3.8 8.7 7.3 6 12 6C16.7 6 20.2 8.7 22 12C20.2 15.3 16.7 18 12 18C7.3 18 3.8 15.3 2 12Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </label>
+          <label>Nueva contrase&ntilde;a
+            <div class="password-field">
+              <input id="forceNewPassword" type="password" name="new_password" minlength="8" required />
+              <button id="toggleForceNewPassword" class="password-toggle-btn" type="button" aria-label="Mostrar nueva contrase&ntilde;a" title="Mostrar nueva contrase&ntilde;a">
+                <span class="eye-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 12C3.8 8.7 7.3 6 12 6C16.7 6 20.2 8.7 22 12C20.2 15.3 16.7 18 12 18C7.3 18 3.8 15.3 2 12Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </label>
+          <label>Confirmar nueva contrase&ntilde;a
+            <div class="password-field">
+              <input id="forceConfirmPassword" type="password" name="confirm_new_password" minlength="8" required />
+              <button id="toggleForceConfirmPassword" class="password-toggle-btn" type="button" aria-label="Mostrar confirmaci&oacute;n de contrase&ntilde;a" title="Mostrar confirmaci&oacute;n de contrase&ntilde;a">
+                <span class="eye-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 12C3.8 8.7 7.3 6 12 6C16.7 6 20.2 8.7 22 12C20.2 15.3 16.7 18 12 18C7.3 18 3.8 15.3 2 12Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </label>
+          <p class="form-required-note">La nueva contrase&ntilde;a debe incluir may&uacute;scula, min&uacute;scula, n&uacute;mero y s&iacute;mbolo, y no puede iniciar ni terminar con espacios.</p>
+          <button type="submit">Cambiar contrase&ntilde;a y continuar</button>
+          <p id="forcePasswordError" class="login-error hidden" aria-live="polite"></p>
+          <p id="forcePasswordSuccess" class="login-success hidden" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="internalMenuSection" class="super-main-buttons hidden" aria-label="Men&uacute; principal interno">
+        <a class="super-menu-link internal-menu-link" href="#" data-target="searchSection">
+          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="/status/imagenes/analisis-de-informacion.png" alt="" /></span>
+          <span class="super-menu-content">
+            <span class="super-menu-title">B&uacute;squeda de Informaci&oacute;n</span>
+            <span class="super-menu-subtitle">Consulta por c&eacute;dula, archivo o filtros avanzados</span>
+          </span>
         </a>
         <a class="super-menu-link internal-menu-link" href="#" data-target="crudSection">
-          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/formulario-de-contacto.png" alt="" /></span>
+          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="/status/imagenes/formulario-de-contacto.png" alt="" /></span>
           <span class="super-menu-content">
-            <span class="super-menu-title">Registro de Información</span>
-            <span class="super-menu-subtitle">Registro de Información</span>
+            <span class="super-menu-title">Registro de Informaci&oacute;n</span>
+            <span class="super-menu-subtitle">Crear, actualizar o eliminar registros</span>
           </span>
-          <span class="super-menu-arrow" aria-hidden="true">→</span>
         </a>
         <a class="super-menu-link internal-menu-link" href="#" data-target="adminSection">
-          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/evaluacion.png" alt="" /></span>
+          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="/status/imagenes/evaluacion.png" alt="" /></span>
           <span class="super-menu-content">
-            <span class="super-menu-title">Asignación de Permisos</span>
-            <span class="super-menu-subtitle">Definir accesos por usuario y Situación Administrativa Especial</span>
+            <span class="super-menu-title">Asignaci&oacute;n de Permisos</span>
+            <span class="super-menu-subtitle">Definir accesos por usuario y novedad</span>
           </span>
-          <span class="super-menu-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="super-menu-link internal-menu-link" id="alertsMenuLink" href="#" data-target="terminationAlertsSection">
+          <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="/status/imagenes/alerta.png" alt="" /></span>
+          <span class="super-menu-content">
+            <span class="super-menu-title">Alertas de Vencimiento</span>
+            <span class="super-menu-subtitle-row">
+              <span class="super-menu-subtitle" id="alertsMenuSubtitle">No tiene alertas por vencerse</span>
+              <span class="alerts-menu-spinner hidden" id="alertsMenuSpinner" aria-hidden="true"></span>
+            </span>
+          </span>
         </a>
       </section>
 
+      <section id="terminationAlertsSection" class="card hidden" aria-live="polite">
+        <h3>Alertas de Novedad Administrativa Especial</h3>
+        <div class="termination-alerts-toolbar" role="tablist" aria-label="Tipo de alertas">
+          <button type="button" id="alertsUpcomingBtn" class="termination-alerts-filter active" aria-pressed="true">Por vencerse</button>
+          <button type="button" id="alertsOverdueBtn" class="termination-alerts-filter" aria-pressed="false">Vencidas</button>
+        </div>
+        <div class="termination-alerts-extra-filters">
+          <label for="alertsSituacionFilter">Novedad Administrativa Especial</label>
+          <select id="alertsSituacionFilter">
+            <option value="">-- Todas --</option>
+          </select>
+        </div>
+        <p class="termination-alerts-subtitle">Fechas de terminaci&oacute;n de hoy y los pr&oacute;ximos 3 d&iacute;as.</p>
+        <div id="terminationAlertsSummary" class="termination-alerts-summary"></div>
+        <ul id="terminationAlertsList" class="termination-alerts-list"></ul>
+      </section>
+
       <section id="searchSection" class="card hidden">
-        <h2>Búsqueda de Información</h2>
+        <h2>B&uacute;squeda de Informaci&oacute;n</h2>
         <div class="grid two">
           <form id="searchCedulaForm" autocomplete="off">
-            <h3>Buscar por cédula</h3>
-            <label>Cédula <input name="cedula" type="text" inputmode="numeric" pattern="[0-9]+" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="this.value=this.value.replace(/\D+/g,'')" required /></label>
+            <h3>Buscar por c&eacute;dula</h3>
+            <label>C&eacute;dula <input name="cedula" type="text" inputmode="numeric" pattern="[0-9]+" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="this.value=this.value.replace(/\D+/g,'')" required /></label>
             <button type="submit">Buscar</button>
           </form>
           <form id="searchExcelForm">
-            <h3>Buscar por Excel (múltiples cédulas)</h3>
+            <h3>Buscar por Excel (m&uacute;ltiples c&eacute;dulas)</h3>
             <label>Archivo Excel <input type="file" name="file" accept=".xlsx" required /></label>
             <button type="submit">Buscar archivo</button>
           </form>
         </div>
 
         <form id="advancedSearchForm">
-          <h3>Búsqueda avanzada</h3>
+          <h3>B&uacute;squeda avanzada</h3>
           <div class="grid four">
+            <label>Palabra clave <input name="palabra_clave" placeholder="C&eacute;dula, nombre, situaci&oacute;n, observaci&oacute;n..." /></label>
             <label>Nombres <input name="nombres" /></label>
             <label>Primer Apellido <input name="primer_apellido" /></label>
             <label>Segundo Apellido <input name="segundo_apellido" /></label>
-            <label>Fecha Solicitud <input type="date" name="fecha_solicitud" /></label>
-            <label>Fecha Terminación <input type="date" name="fecha_terminacion" /></label>
+            <label>Fecha Solicitud Desde <input type="date" name="fecha_solicitud_desde" /></label>
+            <label>Fecha Solicitud Hasta <input type="date" name="fecha_solicitud_hasta" /></label>
+            <label>Fecha Terminaci&oacute;n Desde <input type="date" name="fecha_terminacion_desde" /></label>
+            <label>Fecha Terminaci&oacute;n Hasta <input type="date" name="fecha_terminacion_hasta" /></label>
+            <label>Novedad Administrativa Especial
+              <select name="situacion_id" id="advancedSituacionSelect">
+                <option value="">-- Todas --</option>
+              </select>
+            </label>
           </div>
-          <label>Situación Administrativa Especial
-            <select name="situacion_id" id="advancedSituacionSelect">
-              <option value="">-- Todas --</option>
-            </select>
-          </label>
           <button type="submit">Buscar avanzado</button>
         </form>
       </section>
 
       <section id="crudSection" class="card hidden">
-        <h2>Registro de Información</h2>
+        <h2>Registro de Informaci&oacute;n</h2>
+        <p class="required-fields-note"><span class="required-asterisk" aria-hidden="true">*</span> Campos obligatorios</p>
         <form id="recordForm">
           <div class="grid three">
-            <label>Cédula <input name="cedula" type="text" inputmode="numeric" pattern="[0-9]+" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="this.value=this.value.replace(/\D+/g,'')" required /></label>
-            <label>Primer Apellido <input name="primer_apellido" required /></label>
+            <label><span class="form-label-text">C&eacute;dula <span class="required-asterisk" aria-hidden="true">*</span></span><input name="cedula" type="text" inputmode="numeric" pattern="[0-9]+" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="this.value=this.value.replace(/\D+/g,'')" required /></label>
+            <label><span class="form-label-text">Primer Apellido <span class="required-asterisk" aria-hidden="true">*</span></span><input name="primer_apellido" required /></label>
             <label>Segundo Apellido <input name="segundo_apellido" /></label>
-            <label>Nombres <input name="nombres" required /></label>
-            <label>Fecha de Solicitud <input type="date" name="fecha_solicitud" required /></label>
-            <label>Fecha de Terminación <input type="date" name="fecha_terminacion" /></label>
-            <label>Situación Administrativa Especial
+            <label><span class="form-label-text">Nombres <span class="required-asterisk" aria-hidden="true">*</span></span><input name="nombres" required /></label>
+            <label><span class="form-label-text">Fecha de Solicitud <span class="required-asterisk" aria-hidden="true">*</span></span><input type="date" name="fecha_solicitud" required /></label>
+            <label>Fecha de Terminaci&oacute;n <input type="date" name="fecha_terminacion" /></label>
+            <label><span class="form-label-text">Novedad Administrativa Especial <span class="required-asterisk" aria-hidden="true">*</span></span>
               <select name="situacion_administrativa_especial" id="recordSituacionSelect" required></select>
             </label>
           </div>
-          <label>Observaciones <textarea name="observaciones" required></textarea></label>
-          <label>Soportes Faltantes <textarea name="soportes_faltantes" required></textarea></label>
-          <label>Seguimiento <textarea name="seguimiento" required></textarea></label>
+          <label><span class="form-label-text">Observaciones <span class="required-asterisk" aria-hidden="true">*</span></span><textarea name="observaciones" required></textarea></label>
+          <label><span class="form-label-text">Soportes Faltantes <span class="required-asterisk" aria-hidden="true">*</span></span><textarea name="soportes_faltantes" required></textarea></label>
+          <label><span class="form-label-text">Seguimiento <span class="required-asterisk" aria-hidden="true">*</span></span><textarea name="seguimiento" required></textarea></label>
+          <label>Motivo de actualizaci&oacute;n o eliminaci&oacute;n
+            <textarea id="recordActionReason" placeholder="Indique el motivo cuando vaya a actualizar o eliminar un registro."></textarea>
+          </label>
           <fieldset id="updateFieldSelector" class="update-field-selector" hidden>
-            <legend>Campos a modificar al actualizar por cédula</legend>
+            <legend>Campos a modificar al actualizar por c&eacute;dula</legend>
             <label><input type="checkbox" name="update_fields" value="primer_apellido" /> Primer Apellido</label>
             <label><input type="checkbox" name="update_fields" value="segundo_apellido" /> Segundo Apellido</label>
             <label><input type="checkbox" name="update_fields" value="nombres" /> Nombres</label>
             <label><input type="checkbox" name="update_fields" value="fecha_solicitud" /> Fecha de Solicitud</label>
-            <label><input type="checkbox" name="update_fields" value="fecha_terminacion" /> Fecha de Terminación</label>
-            <label><input type="checkbox" name="update_fields" value="situacion_administrativa_especial" /> Situación Administrativa Especial</label>
+            <label><input type="checkbox" name="update_fields" value="fecha_terminacion" /> Fecha de Terminaci&oacute;n</label>
+            <label><input type="checkbox" name="update_fields" value="situacion_administrativa_especial" /> Novedad Administrativa Especial</label>
             <label><input type="checkbox" name="update_fields" value="observaciones" /> Observaciones</label>
             <label><input type="checkbox" name="update_fields" value="soportes_faltantes" /> Soportes Faltantes</label>
             <label><input type="checkbox" name="update_fields" value="seguimiento" /> Seguimiento</label>
+            <label><input type="checkbox" name="update_fields" value="motivo" /> Motivo de actualizaci&oacute;n</label>
           </fieldset>
           <div class="actions">
             <button type="submit">Crear</button>
-            <button type="button" id="updateBtn">Actualizar por Cédula</button>
-            <button type="button" id="deleteBtn">Eliminar por Cédula</button>
+            <button type="button" id="updateBtn">Actualizar por C&eacute;dula</button>
+            <button type="button" id="deleteBtn">Eliminar por C&eacute;dula</button>
+            <button type="button" id="cancelRecordActionBtn">Cancelar</button>
           </div>
         </form>
       </section>
 
       <section id="adminSection" class="card hidden">
-        <h2>Administrador - Asignación de Permisos</h2>
+        <h2>Administrador - Asignaci&oacute;n de Permisos</h2>
         <form id="permissionsForm">
           <label>Usuario
             <select id="permissionsUser" required></select>
           </label>
           <p id="permissionsSummary" class="permissions-summary">Permisos activos: 0</p>
+          <div class="permissions-tools">
+            <label>Plantilla r&aacute;pida
+              <select id="permissionsTemplate">
+                <option value="">Seleccione</option>
+                <option value="view_only">Solo consulta</option>
+                <option value="crud_full">CRUD completo</option>
+                <option value="create_update_no_delete">Crear y editar (sin eliminar)</option>
+                <option value="clear_all">Revocar todos</option>
+              </select>
+            </label>
+            <div class="permissions-tools-actions">
+              <button type="button" id="applyTemplateBtn">Aplicar plantilla</button>
+              <button type="button" id="revertPermissionsBtn">Revertir cambios</button>
+            </div>
+          </div>
+          <div id="permissionsDiffPreview" class="permissions-diff-preview hidden"></div>
           <div id="permissionsChecklist"></div>
           <button type="submit">Guardar permisos</button>
+        </form>
+
+        <form id="adminPasswordResetForm" style="margin-top:2em;max-width:400px">
+          <h3>Restablecer contrase&ntilde;a de usuario</h3>
+          <label>Nueva contrase&ntilde;a
+            <input id="adminPasswordResetInput" type="password" minlength="8" required placeholder="Nueva contrase&ntilde;a para el usuario seleccionado" />
+          </label>
+          <button id="adminPasswordResetBtn" type="submit">Restablecer contrase&ntilde;a</button>
+          <p id="adminPasswordResetMsg" class="login-error" aria-live="polite" style="margin-top:0.5em"></p>
         </form>
       </section>
 
       <section id="superSection" class="hidden">
-        <div class="super-main-buttons" aria-label="Opciones superadministrador">
-          <a class="super-menu-link" href="super_users.html">
-            <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/anadir-grupo.png" alt="" /></span>
-            <span class="super-menu-content">
-              <span class="super-menu-title">Usuarios</span>
-              <span class="super-menu-subtitle">Crear usuarios y habilitar/inhabilitar accesos</span>
-            </span>
-            <span class="super-menu-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="super-menu-link" href="super_upload.html">
-            <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/archivo.png" alt="" /></span>
-            <span class="super-menu-content">
-              <span class="super-menu-title">Carga de Información</span>
-              <span class="super-menu-subtitle">Reemplazo masivo de información desde archivo</span>
-            </span>
-            <span class="super-menu-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="super-menu-link" href="super_audit.html">
-            <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="../imagenes/externo.png" alt="" /></span>
-            <span class="super-menu-content">
-              <span class="super-menu-title">Auditoría</span>
-              <span class="super-menu-subtitle">Consulta de acciones y trazabilidad del sistema</span>
-            </span>
-            <span class="super-menu-arrow" aria-hidden="true">→</span>
-          </a>
+        <div style="width: 100%; display: flex; justify-content: center;">
+          <div class="super-main-buttons" aria-label="Opciones superadministrador">
+            <a class="super-menu-link" href="super_users.html">
+              <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="/status/imagenes/anadir-grupo.png" alt="" /></span>
+              <span class="super-menu-content">
+                <span class="super-menu-title">Usuarios</span>
+                <span class="super-menu-subtitle">Crear usuarios y habilitar/inhabilitar accesos</span>
+              </span>
+            </a>
+            <a class="super-menu-link" href="super_upload.html">
+              <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="/status/imagenes/archivo.png" alt="" /></span>
+              <span class="super-menu-content">
+                <span class="super-menu-title">Carga Masiva de Informaci&oacute;n desde Archivo</span>
+              </span>
+            </a>
+            <a class="super-menu-link" href="super_audit.html">
+              <span class="super-menu-icon" aria-hidden="true"><img class="super-menu-icon-img" src="/status/imagenes/externo.png" alt="" /></span>
+              <span class="super-menu-content">
+                <span class="super-menu-title">Auditor&iacute;a</span>
+                <span class="super-menu-subtitle">Consulta de acciones y trazabilidad del sistema</span>
+              </span>
+            </a>
+          </div>
         </div>
       </section>
 
-      <section id="resultsSection" class="card">
+      <section id="resultsSection" class="card hidden">
         <h2>Resultados</h2>
         <div id="outputMessage"></div>
         <div id="notFoundCedulas" class="not-found-block hidden"></div>
@@ -195,9 +311,9 @@
           <table id="outputTable"></table>
         </div>
       </section>
-
     </main>
 
-    <script src="app.js?v=20260223-cedula-validation-msg"></script>
+    <script src="app.js?v=20260419-status-ready"></script>
   </body>
 </html>
+

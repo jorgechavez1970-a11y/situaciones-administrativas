@@ -9,13 +9,50 @@ def migrate_situaciones_pk_to_id(db: Session) -> None:
 
     db.execute(
         text(
+            'ALTER TABLE IF EXISTS users ADD COLUMN IF NOT EXISTS force_password_change BOOLEAN NOT NULL DEFAULT FALSE'
+        )
+    )
+
+    # Normalize legacy mojibake column names before applying the rest of the migration.
+    db.execute(
+        text(
+            """
+            DO $$
+            BEGIN
+              IF EXISTS (
+                SELECT 1
+                FROM information_schema.columns
+                WHERE table_schema = current_schema()
+                  AND table_name = 'situaciones_administrativas'
+                  AND column_name = 'CÃ©dula'
+              ) THEN
+                ALTER TABLE situaciones_administrativas RENAME COLUMN "CÃ©dula" TO "Cédula";
+              END IF;
+
+              IF EXISTS (
+                SELECT 1
+                FROM information_schema.columns
+                WHERE table_schema = current_schema()
+                  AND table_name = 'situaciones_administrativas'
+                  AND column_name = 'Fecha de TerminaciÃ³n'
+              ) THEN
+                ALTER TABLE situaciones_administrativas RENAME COLUMN "Fecha de TerminaciÃ³n" TO "Fecha de Terminación";
+              END IF;
+            END
+            $$;
+            """
+        )
+    )
+
+    db.execute(
+        text(
             'ALTER TABLE IF EXISTS situaciones_administrativas ADD COLUMN IF NOT EXISTS id BIGSERIAL'
         )
     )
     db.execute(
-      text(
-        'ALTER TABLE IF EXISTS situaciones_administrativas ADD COLUMN IF NOT EXISTS "Fecha de Terminación" DATE'
-      )
+        text(
+            'ALTER TABLE IF EXISTS situaciones_administrativas ADD COLUMN IF NOT EXISTS "Fecha de Terminación" DATE'
+        )
     )
     db.execute(
         text(
@@ -140,97 +177,83 @@ def migrate_situaciones_pk_to_id(db: Session) -> None:
         text('CREATE INDEX IF NOT EXISTS idx_situaciones_cedula ON situaciones_administrativas ("Cédula")')
     )
     db.execute(
-      text(
-        """
-        UPDATE situaciones_administrativas
-        SET "Fecha de Solicitud" = (NOW() AT TIME ZONE 'America/Bogota')::date
-        WHERE "Fecha de Solicitud" > (NOW() AT TIME ZONE 'America/Bogota')::date
-        """
-      )
+        text(
+            """
+            UPDATE situaciones_administrativas
+            SET "Fecha de Solicitud" = (NOW() AT TIME ZONE 'America/Bogota')::date
+            WHERE "Fecha de Solicitud" > (NOW() AT TIME ZONE 'America/Bogota')::date
+            """
+        )
     )
     db.execute(
-      text(
-        """
-        DO $$
-        BEGIN
-          IF EXISTS (
-            SELECT 1
-            FROM pg_constraint con
-            JOIN pg_class rel ON rel.oid = con.conrelid
-            JOIN pg_namespace nsp ON nsp.oid = rel.relnamespace
-            WHERE rel.relname = 'situaciones_administrativas'
-              AND nsp.nspname = current_schema()
-              AND con.conname = 'chk_fecha_solicitud_no_futura'
-          ) THEN
-            ALTER TABLE situaciones_administrativas DROP CONSTRAINT chk_fecha_solicitud_no_futura;
-          END IF;
+        text(
+            """
+            DO $$
+            BEGIN
+              IF EXISTS (
+                SELECT 1
+                FROM pg_constraint con
+                JOIN pg_class rel ON rel.oid = con.conrelid
+                JOIN pg_namespace nsp ON nsp.oid = rel.relnamespace
+                WHERE rel.relname = 'situaciones_administrativas'
+                  AND nsp.nspname = current_schema()
+                  AND con.conname = 'chk_fecha_solicitud_no_futura'
+              ) THEN
+                ALTER TABLE situaciones_administrativas DROP CONSTRAINT chk_fecha_solicitud_no_futura;
+              END IF;
 
-          ALTER TABLE situaciones_administrativas
-            ADD CONSTRAINT chk_fecha_solicitud_no_futura
-            CHECK ("Fecha de Solicitud" <= (NOW() AT TIME ZONE 'America/Bogota')::date);
-        END
-        $$;
-        """
-      )
+              ALTER TABLE situaciones_administrativas
+                ADD CONSTRAINT chk_fecha_solicitud_no_futura
+                CHECK ("Fecha de Solicitud" <= (NOW() AT TIME ZONE 'America/Bogota')::date);
+            END
+            $$;
+            """
+        )
     )
     db.execute(
-      text(
-        """
-        DO $$
-        BEGIN
-          IF EXISTS (
-            SELECT 1
-            FROM pg_constraint con
-            JOIN pg_class rel ON rel.oid = con.conrelid
-            JOIN pg_namespace nsp ON nsp.oid = rel.relnamespace
-            WHERE rel.relname = 'situaciones_administrativas'
-              AND nsp.nspname = current_schema()
-              AND con.conname = 'chk_segundo_apellido_no_vacio'
-          ) THEN
-            ALTER TABLE situaciones_administrativas DROP CONSTRAINT chk_segundo_apellido_no_vacio;
-          END IF;
-        END
-        $$;
-        """
-      )
+        text(
+            """
+            DO $$
+            BEGIN
+              IF EXISTS (
+                SELECT 1
+                FROM pg_constraint con
+                JOIN pg_class rel ON rel.oid = con.conrelid
+                JOIN pg_namespace nsp ON nsp.oid = rel.relnamespace
+                WHERE rel.relname = 'situaciones_administrativas'
+                  AND nsp.nspname = current_schema()
+                  AND con.conname = 'chk_segundo_apellido_no_vacio'
+              ) THEN
+                ALTER TABLE situaciones_administrativas DROP CONSTRAINT chk_segundo_apellido_no_vacio;
+              END IF;
+            END
+            $$;
+            """
+        )
     )
     db.execute(
-      text(
-        'ALTER TABLE IF EXISTS situaciones_administrativas ALTER COLUMN "Segundo Apellido" DROP NOT NULL'
-      )
+        text(
+            'ALTER TABLE IF EXISTS situaciones_administrativas ALTER COLUMN "Segundo Apellido" DROP NOT NULL'
+        )
     )
     db.execute(
-      text(
-        """
-        UPDATE situaciones_administrativas
-        SET "Fecha de Terminación" = (NOW() AT TIME ZONE 'America/Bogota')::date
-        WHERE "Fecha de Terminación" IS NOT NULL
-          AND "Fecha de Terminación" > (NOW() AT TIME ZONE 'America/Bogota')::date
-        """
-      )
-    )
-    db.execute(
-      text(
-        """
-        DO $$
-        BEGIN
-          IF EXISTS (
-            SELECT 1
-            FROM pg_constraint con
-            JOIN pg_class rel ON rel.oid = con.conrelid
-            JOIN pg_namespace nsp ON nsp.oid = rel.relnamespace
-            WHERE rel.relname = 'situaciones_administrativas'
-              AND nsp.nspname = current_schema()
-              AND con.conname = 'chk_fecha_terminacion_no_futura'
-          ) THEN
-            ALTER TABLE situaciones_administrativas DROP CONSTRAINT chk_fecha_terminacion_no_futura;
-          END IF;
-
-          ALTER TABLE situaciones_administrativas
-            ADD CONSTRAINT chk_fecha_terminacion_no_futura
-            CHECK ("Fecha de Terminación" IS NULL OR "Fecha de Terminación" <= (NOW() AT TIME ZONE 'America/Bogota')::date);
-        END
-        $$;
-        """
-      )
+        text(
+            """
+            DO $$
+            BEGIN
+              IF EXISTS (
+                SELECT 1
+                FROM pg_constraint con
+                JOIN pg_class rel ON rel.oid = con.conrelid
+                JOIN pg_namespace nsp ON nsp.oid = rel.relnamespace
+                WHERE rel.relname = 'situaciones_administrativas'
+                  AND nsp.nspname = current_schema()
+                  AND con.conname = 'chk_fecha_terminacion_no_futura'
+              ) THEN
+                ALTER TABLE situaciones_administrativas DROP CONSTRAINT chk_fecha_terminacion_no_futura;
+              END IF;
+            END
+            $$;
+            """
+        )
     )

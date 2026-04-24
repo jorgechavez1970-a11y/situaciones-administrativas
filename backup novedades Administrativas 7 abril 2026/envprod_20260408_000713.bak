@@ -1,0 +1,24 @@
+# Entorno
+ENV=prod
+APP_NAME=Situaciones Administrativas API
+
+# Seguridad
+SECRET_KEY=ClaveSeguraLarga_2026_PGN
+ACCESS_TOKEN_EXPIRE_MINUTES=120
+
+# Superadministrador inicial
+DEFAULT_SUPERADMIN_USERNAME=superadmin
+DEFAULT_SUPERADMIN_PASSWORD=AdminPgn_2026!
+
+# PostgreSQL
+POSTGRES_DB=situaciones_db
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=PostgresPgn_2026!
+
+# Puertos host
+POSTGRES_HOST_PORT=5432
+BACKEND_HOST_PORT=8000
+FRONTEND_HOST_PORT=8080
+
+# CORS
+CORS_ORIGINS=http://172.16.9.215:8080,http:localhost:8080

@@ -10,7 +10,15 @@ from app.db.session import get_db
 from app.models.permission import UserSituationPermission
 from app.models.role import Role
 from app.models.user import User
-from app.schemas.user import UserActiveToggle, UserCreate, UserPasswordChange, UserResponse, UserRoleUpdate, UserSummary
+from app.schemas.user import (
+    UserActiveToggle,
+    UserCreate,
+    UserPasswordChange,
+    UserPasswordUpdate,
+    UserResponse,
+    UserRoleUpdate,
+    UserSummary,
+)
 from app.services.audit import write_audit_log
 
 router = APIRouter(prefix="/users", tags=["users"])
@@ -41,15 +49,22 @@ def create_user(
             detail="No se permite crear usuarios superadministrador desde esta operación",
         )
 
+    if not is_strong_password(payload.password):
+        raise HTTPException(
+            status_code=400,
+            detail="La contraseña debe incluir mayúscula, minúscula, número y símbolo",
+        )
+
     role = db.scalar(select(Role).where(Role.name == requested_role))
     if not role:
         raise HTTPException(status_code=400, detail="Rol inválido")
 
     user = User(
         username=payload.username,
-        password_hash=get_password_hash("AD_PENDING_ChangeByDirectory_2026!"),
+        password_hash=get_password_hash(payload.password),
         role_id=role.id,
         is_active=True,
+        force_password_change=role.name in {"usuario", "administrador"},
     )
     db.add(user)
     db.flush()
@@ -65,6 +80,38 @@ def create_user(
     db.refresh(user)
 
     return UserResponse(id=user.id, username=user.username, role=role.name, is_active=user.is_active)
+
+
+@router.patch("/{user_id}/password-reset")
+def update_user_password(
+    user_id: int,
+    payload: UserPasswordUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_roles("superadministrador")),
+):
+    user = db.scalar(select(User).where(User.id == user_id))
+    if not user:
+        raise HTTPException(status_code=404, detail="Usuario no encontrado")
+
+    if not is_strong_password(payload.new_password):
+        raise HTTPException(
+            status_code=400,
+            detail="La contraseña debe incluir mayúscula, minúscula, número y símbolo",
+        )
+
+    user.password_hash = get_password_hash(payload.new_password)
+    user.force_password_change = True
+    write_audit_log(
+        db,
+        actor_user_id=current_user.id,
+        action="UPDATE",
+        entity="users",
+        entity_id=str(user.id),
+        detail=f"Actualización de contraseña para usuario {user.username}",
+    )
+    db.commit()
+
+    return {"message": "Contraseña actualizada"}
 
 
 @router.get("", response_model=list[UserSummary])
@@ -160,7 +207,7 @@ def update_user_role(
 def change_my_password(
     payload: UserPasswordChange,
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_roles("superadministrador")),
+    current_user: User = Depends(get_current_user),
 ):
     if payload.current_password != payload.current_password.strip():
         raise HTTPException(status_code=400, detail="La contraseña anterior no puede iniciar ni terminar con espacios")
@@ -184,6 +231,7 @@ def change_my_password(
         raise HTTPException(status_code=400, detail="La nueva contraseña debe ser diferente a la anterior")
 
     current_user.password_hash = get_password_hash(payload.new_password)
+    current_user.force_password_change = False
     write_audit_log(
         db,
         actor_user_id=current_user.id,
